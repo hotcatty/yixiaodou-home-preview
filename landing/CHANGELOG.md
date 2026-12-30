@@ -1,5 +1,29 @@
 # 官网落地页更新日志
 
+## 2026-12-30 手机会议卡片自动演示
+
+仓库 `hotcatty/yixiaodou-home-preview`，远端分支 `main`（`refs/heads/main`）。版本为本条日志与 [landing/index.html](./index.html) 共同所在的提交，基线为 [2d36831](https://github.com/hotcatty/yixiaodou-home-preview/commit/2d36831c6c7ca9757af8e5665d250c6824c4d9bc)。交付范围为 GitHub Pages 的 [公开手机预览](https://hotcatty.github.io/yixiaodou-home-preview/landing/?lang=zh-CN#overview)。根首页、正式官网和客户端均未改动。
+
+### 手机端变化
+
+- 五张卡的标题移到卡片上方，各配一行简短说明。声波单独放在文字上方并收窄，随横滑进度变化。阶段标签、标题和说明同步切换，翻页按钮保留在卡片下方。
+- 第一张保留环绕开场、滚动聚合和八项资料的点击预览。第二至第五张移除录音、建议选择和纪要页签等卡内操作，改为四段无声循环演示。用户通过左右滑动、点露边、阶段标签、翻页按钮或键盘决定何时换卡。
+- [会前简报](https://hotcatty.github.io/yixiaodou-home-preview/landing/?lang=zh-CN#brief) 标出待讨论的负责人问题。[实时转录](https://hotcatty.github.io/yixiaodou-home-preview/landing/?lang=zh-CN#transcript) 分两位发言人展示波形和文字。[会中提醒](https://hotcatty.github.io/yixiaodou-home-preview/landing/?lang=zh-CN#assist) 提示追问发送时间。[会议纪要](https://hotcatty.github.io/yixiaodou-home-preview/landing/?lang=zh-CN#notes) 将任务对应到发言人。
+
+### 代码入口和接入约定
+
+- `makeJourney` 在手机分支通过 `phoneReels` 和 `phoneStory` 创建轮播。桌面分支继续使用原交互卡片与 `initCards`。两端共用 `bindMaterials` 绑定资料预览。手机断点沿用宽度不超过 759 像素，或宽度不超过 960、高度不超过 500 像素且主指针为粗指针的设备。
+- `phoneCarousel` 继续管理滚动、选中状态和 `inert`。`initPhoneStory` 用 `IntersectionObserver` 观察四段演示。选中的演示可见比例达到 25% 时播放，每轮 6.4 秒，离开或换卡后停止。启用 `prefers-reduced-motion: reduce` 时直接呈现完整内容。重新进入桌面布局时断开观察器。
+- `phoneGather.layout` 测量标题区和轮播高度，供锚点滚动边距使用，避免 WebKit 将较短卡片居中时退回开场。切换系统动态效果偏好时保持已落位内容的纵向位置。
+- 文案使用现有 `phrases` 和 `localize`，支持 `en`、`zh-CN`、`ja`、`ko`。标题与说明通过 `aria-labelledby`、`aria-describedby` 关联到卡片。保留 `#overview`、`#brief`、`#transcript`、`#assist`、`#notes` 和 `?lang=` 约定。
+- 使用现有图片、图标和 CSS 动画，无新增媒体文件、第三方依赖、接口、存储字段或跨端联调要求。会议内容为页面示例。沿用 `main` 根目录的 Pages 静态发布方式，保持 `landing/media/` 路径不变。
+
+### 验证、待办与回退
+
+- 提交前已在 Chrome、WebKit 各检查四种语言与七种视口组合，共 56 组。标题与描述分别完整显示一行。检查了窄屏和横屏布局、纪要插图间距、减少动态效果、离屏停止与返回、按阶段和键盘切换、跨断点重建。Chrome 模拟触摸验证了八项资料预览、聚合、五张卡双向横滑及反向滚动。
+- 桌面 Chrome 在减少动态效果模式下对比 768、1280、1440 像素宽度，每档五处截图与基线像素一致。未使用实体手机，后续可在 iOS Safari 和 Android Chrome 上复核滑动手感。
+- 发布核对时确认 GitHub Pages 构建提交与本版一致，再检查公开页面的五张卡、语言切换和文案位置。回退时在同一仓库的 `main` 上用 `git revert` 撤销本条日志所在提交，保留后续独立改动，复核页面及日志差异后重新发布预览。
+
 ## 2026-12-30 · 同频背景预览修订
 
 仓库 `hotcatty/yixiaodou-home-preview`，远端分支 `main`（`refs/heads/main`）。本版包含 [d86fb69 的五站同频动效](https://github.com/hotcatty/yixiaodou-home-preview/commit/d86fb6971c01f662465ae78a9f65a2f88e347a72) 及本条日志同一提交中的手机加载修复。交互、接入方法和验证范围见下方完整记录。

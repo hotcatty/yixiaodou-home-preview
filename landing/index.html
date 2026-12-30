@@ -363,11 +363,6 @@ html:has(.device-detail[open]){overflow:hidden}
  42%{transform:translateY(-3px);background-image:radial-gradient(circle,currentColor 1px,transparent 1.3px)}
  72%{transform:translateY(1px)}
 }
-@media(max-width:360px){
- .phone-scene .j-start{font-size:14px;gap:6px;padding-inline:41px 44px}
- .phone-scene .j-start .a-grille:first-child{left:10px}
- .phone-scene .j-start .a-grille:last-child{right:10px}
-}
 .j-recorder{padding-inline:10px;gap:8px}
 .j-timer{min-width:46px;text-align:center}
 .j-audio,.j-stop{width:38px!important;height:38px;border-radius:50%}
@@ -1054,23 +1049,23 @@ html:not([lang=zh-CN]) #partners .mark-jd img{filter:grayscale(1) brightness(.78
  .phone-paging button:disabled{opacity:.38;cursor:default}
  .phone-paging button:enabled:is(:hover,:active):before{background:#dfe1e6}
  .phone-paging .ui-icon svg{stroke-width:2.4}
- .phone-story{padding-bottom:36px;--field-height:clamp(100px,32vw,154px)}
+ .phone-story{padding-bottom:36px;--field-height:clamp(52px,17.5vw,88px)}
  #story.phone-story .frequency{position:relative;height:var(--field-height)}
  .phone-story .phone-rail.turning{scroll-snap-type:none}
  .phone-story .phone-step,.phone-story #overview{
-   display:grid;scroll-margin-top:calc(var(--bar) + 60px + var(--field-height))
+   --slide-top:calc(var(--bar) + 60px + var(--field-height) + var(--caption-height,0px));
+   display:grid;scroll-margin-top:var(--slide-top);
+   /* Centering a short slide in WebKit must not scroll back into the opening. */
+   scroll-margin-bottom:max(0px,100svh - var(--slide-top) - var(--slide-height,0px))
  }
- .phone-captions{
-   display:grid;text-align:center;max-width:570px;margin-inline:auto;padding:19px var(--edge) 0;
-   grid-template-rows:auto auto;row-gap:9px
- }
- .phone-copy{display:grid;grid-area:1/1/3/2;grid-template-rows:subgrid;visibility:hidden}
+ .phone-captions{display:grid;text-align:center;max-width:570px;margin-inline:auto;padding:4px var(--edge) 20px}
+ .phone-copy{grid-area:1/1;visibility:hidden}
  .phone-copy.current{visibility:visible}
+ .phone-copy p{margin-top:8px;color:var(--body);font-size:clamp(15px,4.1vw,16px);line-height:1.4}
  .phone-copy h2,#privacy [data-layer="Security"]+.text{
    font-size:clamp(25px,7.6vw,34px)!important;line-height:1.14!important;
    letter-spacing:-.036em!important;font-weight:500;text-wrap:balance
  }
- .phone-copy p{margin:auto;max-width:26em;color:var(--body);font-size:16px;line-height:1.5;text-wrap:balance}
  .phone-story .phone-scene{
    display:flex;flex-direction:column;justify-content:center;
    width:100%;min-width:0;overflow:hidden;border-radius:22px;isolation:isolate;text-align:left;
@@ -1078,11 +1073,9 @@ html:not([lang=zh-CN]) #partners .mark-jd img{filter:grayscale(1) brightness(.78
  }
  .phone-scene .j-tone{inset:-10%;background:radial-gradient(74% 60% at 88% 12%,#f6f2ff,transparent),
     radial-gradient(90% 80% at 18% 91%,#fbefe7,transparent),linear-gradient(126deg,#cddfff,#ddeafc 55%,#c5daff)}
- .phone-scene :is(.j-face,.j-glass,.j-sheets,.j-recorder,.j-token){position:relative;inset:auto;width:100%;min-width:0}
- .phone-scene .j-face{display:block}
- .phone-scene .j-glass{border-radius:16px;padding:clamp(12px,3.7vw,20px);margin:0;min-height:0}
- .phone-scene .j-cardtitle,.phone-scene .j-source-heading{font-size:20px;gap:8px}
- .phone-scene .j-source{padding:6px 0 3px;justify-items:start}
+ .phone-scene .j-token{position:relative;inset:auto;width:100%;min-width:0}
+ .phone-scene .j-source-heading{font-size:20px;gap:8px}
+ .phone-scene .j-source{position:relative;inset:auto;width:100%;min-width:0;justify-items:start;padding:6px 0 3px}
  .phone-scene .j-label{width:100%;margin:18px 0 9px;font-size:14px}
  .phone-files{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .phone-files .j-token{height:48px;padding:0 10px;border-radius:12px;translate:none;gap:8px;font-size:15px}
@@ -1117,39 +1110,119 @@ html:not([lang=zh-CN]) #partners .mark-jd img{filter:grayscale(1) brightness(.78
    opacity:var(--shell,0);transform-origin:bottom;transform:scale(var(--grow,1));border-radius:var(--curve,22px)
  }
  .phone-story.gathering :is(.j-label,.j-source-heading){opacity:var(--labels,0)}
- .phone-scene .j-brief{padding:10px 0}
- .phone-scene .j-brief h3{font-size:23px;margin:16px 0}
- .phone-scene .brief-content{gap:16px}
- .phone-scene .brief-section{gap:5px}
- .phone-scene :is(.j-brief,.j-speech,.j-row) p{font-size:15px;line-height:1.42}
- .phone-scene .j-start{margin-top:18px}
- .phone-scene .j-speech{gap:8px;padding:12px 0}
- .phone-scene .j-speech:last-child{padding-bottom:0}
- .phone-scene .j-feed{margin-top:5px;min-height:clamp(238px,calc(520px - 66vw),320px)}
- .phone-scene .j-speech .j-person{width:30px;height:30px}
- .phone-scene .j-speaker{font-size:15px}
- .phone-scene .j-recorder{display:flex;max-width:340px;margin:16px auto 0;height:52px;padding:0 8px;gap:5px;font-size:15px}
- .phone-scene .j-recorder :is(.j-stop,.j-audio){width:42px!important;height:42px}
- .phone-scene .j-recorder .j-wave{flex:1;min-width:0;justify-content:space-between;gap:0}
- .phone-scene .j-assist{padding:0}
- .phone-scene .j-assist>img{display:block;width:92px!important;margin:-6px auto -3px}
- .phone-scene .j-assist .j-glass{padding:12px}
- .phone-scene .j-tip{padding:12px;min-height:115px}
- .phone-scene .j-tip p{font-size:16px;line-height:1.4}
- .phone-scene .j-insights{grid-template-columns:repeat(2,minmax(0,1fr))}
- .phone-scene .j-insight{width:100%;padding:0 7px;gap:6px;min-height:48px;height:auto;font-size:14px;text-align:left;line-height:1.18}
- .phone-scene .j-notes{padding-bottom:44px}
- .phone-scene .j-notes .j-glass{min-height:390px;padding-bottom:34px}
- .phone-scene .j-notes>img{width:94px!important;right:0;bottom:-5px}
- .phone-scene .j-views{gap:clamp(11px,4.4vw,24px);padding-bottom:5px}
- .phone-scene .j-views button{font-size:15px;height:42px}
- .phone-scene .j-row{padding:15px 0;gap:9px}
- .phone-scene .j-mark{width:29px;height:29px}
- .phone-scene .j-row p{margin-top:5px}
- .phone-scene .j-notes .j-row:last-child{padding-right:0}
- .phone-scene #doc-1 p{gap:7px}
- .phone-scene #doc-2 label{font-size:15px}
- .phone-story button,.phone-story input{scroll-margin-top:calc(var(--bar) + 76px)}
+ .phone-reel{
+   width:100%;max-width:362px;margin:auto;display:grid;gap:16px;align-content:center;
+   font-size:clamp(16px,4.7vw,20px);line-height:1.38;letter-spacing:-.018em;--pad:clamp(16px,5.1vw,25px)
+ }
+ .reel-paper{
+   background:rgb(255 255 255 / 94%);border-radius:18px;padding:var(--pad);
+   box-shadow:0 16px 36px -22px #26376540
+ }
+ .phone-reel h3{display:flex;align-items:center;gap:9px;font-size:1.1em;font-weight:500;letter-spacing:-.025em}
+ .phone-reel h4{font-size:1.32em;font-weight:550;line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
+ .reel-brief{padding:1.55em var(--pad)}
+ .reel-brief::before,.reel-brief::after{
+   content:"";position:absolute;inset:0 6px;z-index:-1;background:#ffffff8f;border-radius:inherit;
+   transform:rotate(var(--fan,-6deg))
+ }
+ .reel-brief::after{--fan:5deg}
+ .reel-brief h3,.reel-advice h3{font-size:.94em;color:var(--accent)}
+ .reel-brief h4{margin:1.1em 0}
+ .reel-item{display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:center}
+ .reel-item+.reel-item{margin-top:1.05em}
+ .reel-ink{justify-self:start;isolation:isolate;font-weight:500}
+ .reel-ink::before{
+   content:"";position:absolute;inset:60% -2px 0;z-index:-1;background:#dce3ff;
+   border-radius:3px;transform-origin:left
+ }
+ .phone-reel .j-person{width:2em;height:2em;background-size:350% auto}
+ .reel-talk h3{padding:0 9px 4px}
+ .reel-line{display:grid;gap:12px;width:91%}
+ .reel-line:last-child{justify-self:end}
+ .reel-line p{width:fit-content}
+ .reel-speaker{display:flex;align-items:center;gap:12px}
+ .reel-speaker .j-wave{flex:1;justify-content:space-between;gap:0}
+ .reel-speaker .j-wave i{animation:none;width:2px}
+ .reel-quote{
+   display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;justify-self:center;
+   background:#ffffffb8;border-radius:32px;padding:8px 18px 8px 9px;color:var(--body);font-size:.92em
+ }
+ .reel-assist{gap:0}
+ .reel-assist>img{justify-self:center;margin:1em 0 -6px;transform-origin:bottom}
+ .reel-advice{padding-block:1.4em;text-align:center}
+ .reel-advice h3{justify-content:center;margin-bottom:12px}
+ .reel-advice h3::after{
+   content:"";position:absolute;top:calc(100% + 24px);width:6px;height:6px;
+   border-radius:50%;background:currentColor;box-shadow:-11px 0,11px 0;opacity:0
+ }
+ .reel-notes{padding-bottom:100px}
+ .reel-notes .reel-paper{padding-block:1.45em 2.4em}
+ .reel-notes h3{margin-bottom:1.4em}
+ .reel-notes h3 .ui-icon{color:var(--accent)}
+ .reel-notes>img{position:absolute;right:6px;bottom:0;transform-origin:bottom}
+
+ /* Static by default. Play only the selected scene while it is on screen. */
+ @media(prefers-reduced-motion:no-preference){
+   .phone-step:not([inert]) .phone-reel.in-view{
+     --loop:6.4s cubic-bezier(.22,.68,.28,1) infinite;
+     --first:reel-first var(--loop);--second:reel-second var(--loop)
+   }
+   .reel-brief::before,.reel-brief::after{animation:reel-fan var(--loop)}
+   .phone-reel .reel-item{animation:var(--first)}
+   .phone-reel .reel-item+.reel-item{animation:var(--second)}
+   .reel-ink::before{animation:reel-highlight var(--loop)}
+   .reel-line:first-of-type p{animation:reel-say var(--loop)}
+   .reel-line:last-child{animation:var(--second)}
+   .reel-line:last-child p{animation:reel-answer var(--loop)}
+   .reel-line .j-wave{animation:reel-voice var(--loop)}
+   .reel-line:last-child .j-wave{animation-delay:-4.48s}
+   .phone-step:not([inert]) .in-view .reel-speaker .j-wave i{
+     animation-name:j-audio;animation-duration:1s;animation-iteration-count:infinite;animation-timing-function:ease-in-out
+   }
+   .reel-quote{animation:var(--first)}
+   .reel-assist>img,.reel-notes>img{animation:reel-lift var(--loop)}
+   .reel-advice h4{animation:var(--second)}
+   .reel-advice h3::after{animation:reel-thinking var(--loop)}
+   .reel-notes .reel-item .j-person{animation:reel-assign var(--loop)}
+   .reel-notes .reel-item span+span{animation:reel-shift var(--loop)}
+   .reel-notes .reel-item:last-child span{animation-delay:.48s;animation-fill-mode:backwards}
+ }
+ @keyframes reel-fan{
+   0%,100%{transform:rotate(0)}18%,90%{transform:rotate(var(--fan,-6deg))}
+ }
+ @keyframes reel-first{
+   0%,100%{opacity:0;transform:translateY(10px)}13%,92%{opacity:1;transform:none}
+ }
+ @keyframes reel-second{
+   0%,21%,100%{opacity:0;transform:translateY(10px)}33%,92%{opacity:1;transform:none}
+ }
+ @keyframes reel-highlight{
+   0%,34%,100%{transform:scaleX(0)}48%,92%{transform:scaleX(1)}
+ }
+ @keyframes reel-say{
+   0%,3%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(20)}
+   24%,92%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0);opacity:0}
+ }
+ @keyframes reel-answer{
+   0%,33%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(18)}
+   54%,92%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0);opacity:0}
+ }
+ @keyframes reel-voice{
+   0%,30%,100%{transform:scaleY(.62);opacity:.72}5%,24%{transform:scaleY(1);opacity:1}
+ }
+ @keyframes reel-lift{
+   0%,100%{transform:translateY(5px) scale(.94)}22%{transform:scale(1.03)}32%,90%{transform:none}
+ }
+ @keyframes reel-thinking{
+   0%,21%,100%{opacity:0}6%,16%{opacity:.75}11%{opacity:.35}
+ }
+ @keyframes reel-shift{
+   0%,25%,100%{transform:translateX(calc(-2em - 11px))}34%,92%{transform:none}
+ }
+ @keyframes reel-assign{
+   0%,30%,100%{opacity:0;transform:scale(.68)}38%,91%{opacity:1;transform:none}
+ }
+ .phone-story button{scroll-margin-top:calc(var(--bar) + 76px)}
 
  main>.site-strip{width:100%}
  #privacy>[data-layer="Privacy by design"]{padding:48px var(--edge)!important;gap:16px!important}
@@ -1194,11 +1267,6 @@ html:not([lang=zh-CN]) #partners .mark-jd img{filter:grayscale(1) brightness(.78
 @media(max-width:359px){
  .phone-files .j-token{gap:6px;padding-inline:7px}
  .phone-files .j-wave i:nth-child(3n){display:none}
- .phone-scene .j-recorder .j-wave i:nth-child(3n){display:none}
- .phone-scene .j-insight{font-size:13px;gap:4px;padding-inline:5px}
- .phone-scene .j-insight .ui-icon{width:15px}
- .phone-scene .j-views button{font-size:14px}
- .phone-scene .j-notes .j-cardtitle{font-size:18px}
 }
 
 @media (min-width:600px) and (max-width:960px) and (max-height:500px) and (pointer:coarse){
@@ -1495,6 +1563,19 @@ addEventListener('pageshow',()=>{macPicker.open=false})
 const locales=[["en","EN","English","Language"],["zh-CN","中文","简体中文","切换语言"],["ja","JA","日本語","言語を選択"],["ko","KO","한국어","언어 선택"]]
 const phrases={"Clare":["议小豆","Clare","Clare"],"Clare — Your Personal AI Meeting Advisor":["议小豆 — 你的专属 AI 会议顾问","Clare — あなた専用のAI会議アドバイザー","Clare — 나만의 AI 회의 어드바이저"],"Features — Clare":["产品功能 — 议小豆","機能 — Clare","기능 — Clare"],"Enterprise — Clare":["企业版 — 议小豆","法人向け — Clare","기업용 — Clare"],"Pricing — Clare":["价格 — 议小豆","料金 — Clare","요금제 — Clare"],"Features":["功能","機能","기능"],"Enterprise":["企业版","法人向け","기업용"],"Pricing":["价格","料金","요금제"],"Security":["安全","セキュリティ","보안"],"Devices":["设备","デバイス","기기"],"Request Demo":["预约演示","デモを予約","데모 신청"],"Download":["下载","ダウンロード","다운로드"],"Meet Clare":["认识议小豆","Clareのご紹介","Clare를 소개합니다"],"Your Personal AI Meeting":["你的专属 AI 会议","あなた専用のAI会議","나만의 AI 회의"],"Your Personal AI":["你的专属 AI","あなた専用のAI","나만의 AI"],"Meeting":["会议","会議","회의"],"Advisor":["顾问","アドバイザー","어드바이저"],"Meeting Advisor":["会议顾问","会議アドバイザー","회의 어드바이저"],"Get Started for Free":["免费开始","無料で始める","무료로 시작하기"],"Get started free":["免费开始","無料で始める","무료로 시작"],"Trusted by":["他们也在用","導入・提携先","함께하는 기업과 기관"],"Your meetings are yours.":["你的会议，由你掌控。","会議の記録は、あなたの手に。","회의 기록은 내가 관리해요"],"You decide when to record. Pause for a private conversation and resume when you’re ready. After the meeting, review your notes and choose whether to share them.":["你决定何时开始录音。遇到私密话题，随时暂停，聊完再继续。会后先查看纪要，再决定是否分享。","録音を始めるタイミングは自分で決められます。非公開の話題では一時停止し、いつでも再開できます。会議後に議事録を確認してから、共有するかどうかを選べます。","녹음 시작 시점을 직접 정하세요. 비공개 대화 중에는 잠시 멈췄다가 필요할 때 다시 시작할 수 있어요. 회의가 끝나면 회의록을 검토하고 공유 여부를 결정하세요."],"Privacy Policy":["隐私政策","プライバシーポリシー","개인정보 처리방침"],"More ways to meet with Clare.":["用更多方式和议小豆开会","どこでもClareと会議を","어디서든 Clare와 함께"],"Clare for mobile":["议小豆手机版","Clare モバイル版","Clare 모바일 앱"],"Record and review meetings on the go.":["随时随地记录、回顾会议。","外出先でも会議を録音し、振り返れます。","이동 중에도 회의를 녹음하고 다시 보세요."],"Clare Recorder":["议小豆录音机","Clare レコーダー","Clare 레코더"],"A dedicated device for in-person meetings.":["专为线下会议打造的录音设备。","対面の会議に特化した録音端末です。","대면 회의를 위한 전용 녹음 기기예요."],"Bring Clare to":["带上议小豆","Clareと一緒に","다음 회의도"],"your next meeting.":["参加下一场会议","次の会議へ","Clare와 함께하세요"],"Web app":["网页版","ウェブ版","웹 앱"],"Product":["产品","製品","제품"],"Get Clare":["获取议小豆","Clareを使う","Clare 시작하기"],"Company":["公司","会社情報","회사"],"Contact us":["联系我们","お問い合わせ","문의하기"],"Legal":["法律信息","法務情報","법적 고지"],"Terms of Service":["服务条款","利用規約","서비스 이용약관"],"© 2026 Clare":["© 2026 议小豆","© 2026 Clare","© 2026 Clare"],"Back to top":["回到顶部","ページ上部へ","맨 위로"],"We covered a lot.":["会上聊了这么多，","いろいろ話したけど","이야기는 많았는데"],"What matters most?":["重点是什么？","結局、要点は？","핵심은 뭐였죠?"],"Before":["会前","会議前","회의 전"],"During":["会中","会議中","회의 중"],"After":["会后","会議後","회의 후"],"Before the meeting":["会前","会議前","회의 전"],"During the meeting":["会中","会議中","회의 중"],"After the meeting":["会后","会議後","회의 후"],"Meeting materials":["会议资料","会議資料","회의 자료"],"Meeting brief":["会前简报","事前ブリーフ","사전 브리핑"],"Live transcript":["实时转录","リアルタイム文字起こし","실시간 기록"],"Meeting notes":["会议纪要","議事録","회의록"],"Voice notes":["语音笔记","音声メモ","음성 메모"],"Project files":["项目文件","プロジェクト資料","프로젝트 파일"],"Knowledge base":["知识库","ナレッジベース","지식 베이스"],"Past transcripts":["历史转录","過去の文字起こし","이전 기록"],"Dec 16":["12 月 16 日","12月16日","12월 16일"],"What to expect":["可能聊到什么","予想される話題","예상 논의 사항"],"The team liked the one-page format. The draft lists the steps but leaves out the owners, so expect questions about who does what.":["团队认可了一页纸的形式。草稿列出了执行步骤，但还没写负责人，大家可能会问具体分工。","チームには1ページの形式が好評でした。草案には手順しか書かれていないため、担当者について質問が出そうです。","팀은 한 페이지 형식을 마음에 들어 했어요. 초안에 단계별 담당자가 빠져 있어 역할 분담에 관한 질문이 나올 수 있어요."],"Meeting objective":["会议目标","会議の目的","회의 목표"],"Agree on an owner for each step. Before you wrap up, confirm who will update the plan and who will share it with the team.":["为每一步敲定负责人。散会前，确认谁来更新方案，谁负责发给团队。","各手順の担当者を決めます。会議が終わる前に、計画の更新とチームへの共有を誰が行うか確認しましょう。","단계별 담당자를 정하세요. 회의가 끝나기 전에 누가 계획을 수정하고 팀에 공유할지 확인하세요."],"Start recording":["开始录音","録音を開始","녹음 시작"],"Everyone liked the one-page plan. They just had one question.":["大家都喜欢一页纸的方案，只提了一个问题。","1ページの計画は好評でした。質問が一つだけあります。","다들 한 페이지 계획이 좋다고 했어요. 질문은 하나였어요."],"Who’s taking care of each step?":["每一步由谁负责？","各手順の担当は誰ですか？","각 단계는 누가 담당하나요?"],"Exactly. Let’s put a name next to each action.":["对，我们给每一项都写上负责人吧。","そうです。各項目に担当者名を入れましょう。","맞아요. 각 항목 옆에 담당자 이름을 적죠."],"Follow-up question":["建议追问","追加の質問","추가 질문"],"Who will update the plan, and who will share it with the team?":["谁来更新方案，谁负责发给团队？","計画の更新とチームへの共有は誰が担当しますか？","계획 수정과 팀 공유는 누가 맡을까요?"],"Summary":["摘要","要約","요약"],"Tasks":["待办","タスク","할 일"],"Decisions":["已定事项","決定事項","결정 사항"],"Keep the plan to one page. Add a name next to each action.":["方案保持一页，每个行动项都标明负责人。","計画を1ページにまとめ、各項目に担当者を記載します。","계획은 한 페이지로 유지하고 각 항목에 담당자를 적습니다."],"Speaker 1 will update the plan.":["发言人 1 负责更新方案。","話者1が計画を更新します。","발표자 1이 계획을 수정합니다."],"Speaker 2 will send it to the team.":["发言人 2 负责发给团队。","話者2がチームに共有します。","발표자 2가 팀에 공유합니다."],"I can share it with the team.":["我可以发给团队。","私がチームに共有します。","팀 공유는 제가 할게요."],"Great. I’ll update the plan and send it to you.":["好，我改完方案就发给你。","では、更新した計画を送りますね。","좋아요. 제가 계획을 수정해서 보내 드릴게요."],"Gather your materials.":["备齐会议资料","資料をひとまとめに","회의 자료를 한곳에"],"Bring voice notes, files and past transcripts together with your knowledge base.":["把语音笔记、文件和历史转录放在一起，结合知识库准备会议。","音声メモやファイル、過去の文字起こしをナレッジベースと一緒に活用できます。","음성 메모, 파일, 이전 회의 기록을 지식 베이스와 함께 활용하세요."],"Know what to cover.":["明确讨论重点","議題を整理","논의할 핵심 파악"],"See what the team agreed on, what to expect and what still needs a decision.":["快速了解团队已达成的共识、可能的议题和待定事项。","合意済みの内容、予想される議題、これから決めることを確認できます。","이미 합의한 내용과 예상 안건, 더 결정할 사항을 확인하세요."],"Follow every voice.":["跟上每次发言","発言をその場で記録","발언을 실시간으로"],"Clare transcribes each speaker in real time so you can stay in the conversation.":["议小豆区分发言人，实时转录对话，让你专注讨论。","Clareが話者ごとに発言をリアルタイムで文字にするので、会話に集中できます。","Clare가 화자별로 발언을 실시간 기록해 대화에 집중할 수 있어요."],"Get advice as you talk.":["边聊边看建议","会話に合わせて提案","대화에 맞춘 조언"],"Clare flags risks, spots opportunities and suggests follow-up questions in real time.":["议小豆实时提醒你潜在的风险和机会，建议接下来可以追问什么。","Clareがリスクやチャンスに気づき、次に聞きたい質問をその場で提案します。","Clare가 위험과 기회를 짚어 주고 이어서 물어볼 질문을 제안해요."],"Leave with a plan.":["散会就能行动","次の一手を明確に","다음 할 일까지"],"Revisit decisions, check action items and share your notes with the people you choose.":["回顾决定、核对待办，再把纪要分享给需要的人。","決定事項とタスクを確認し、必要な相手にだけ議事録を共有できます。","결정 사항과 할 일을 확인하고 원하는 사람에게 회의록을 공유하세요."],"Progress":["进度","進行状況","진행 상황"],"Transcript":["转录","文字起こし","실시간 기록"],"To-do list":["待办","タスク","할 일"],"Team plan review":["团队方案评审","チーム計画のレビュー","팀 계획 검토"],"Format":["形式","形式","형식"],"One page":["一页纸","1ページ","한 페이지"],"Owners":["负责人","担当者","담당자"],"To confirm":["待确认","未確定","확인 필요"],"Next step":["下一步","次の作業","다음 단계"],"Review draft":["审阅草稿","草案の確認","초안 검토"],"Add names":["补充负责人","担当を記入","이름 추가"],"Assigned":["已分配","決定済み","배정 완료"],"Share plan":["分享方案","計画を共有","계획 공유"],"Live Assist":["实时辅助","ライブ支援","실시간 지원"],"Analyzing…":["分析中…","分析中…","분석 중…"],"Reference":["参考","参考","참고"],"Risk":["风险","リスク","위험"],"Opportunity":["机会","機会","기회"],"Activity":["活动","予定","일정"],"Action":["行动","対応","실행"],"Difference":["差异","相違点","차이"],"Subtext":["言外之意","意図","의도"],"Question":["问题","質問","질문"],"Keep the plan to one page":["方案控制在一页内","計画は1ページに","계획은 한 페이지로"],"The team agreed on the format at the last review.":["上次评审时，团队已经确定了方案的形式。","前回のレビューで形式について合意しました。","지난 검토에서 형식에 합의했어요."],"Use the previous draft as a starting point.":["可以在上一版草稿的基础上修改。","前の草案をもとに進めましょう。","이전 초안을 바탕으로 시작하세요."],"Spot risks":["识别风险","リスクを見つける","위험 파악"],"Find opportunities":["发现机会","機会を見つける","기회 찾기"],"Potential activities":["潜在活动","予定の候補","예상 일정"],"Action items":["行动项","対応事項","실행 항목"],"Spot differences":["找出差异","違いを確認","차이 파악"],"Read the subtext":["读懂言外之意","意図を読み取る","숨은 의도 파악"],"Check references":["查找参考","資料を確認","자료 확인"],"Follow-up questions":["建议追问","追加の質問","추가 질문"],"Ask Clare":["问议小豆","Clareに質問","Clare에게 질문"],"New chat":["新对话","新しいチャット","새 대화"],"Catch me up":["帮我回顾","これまでの要点","지금까지 요약"],"Open issues":["待解决的问题","未解決の課題","미해결 문제"],"Key decisions":["关键决定","主な決定事項","주요 결정"],"Next steps":["下一步","次のステップ","다음 단계"],"Due":["时间","期限","기한"],"Review team feedback":["查看团队反馈","チームの意見を確認","팀 의견 검토"],"Prepare a one-page plan":["准备一页纸方案","計画を1ページにまとめる","한 페이지 계획 준비"],"Confirm action owners":["确认各项负责人","各項目の担当者を確認","담당자 확인"],"Update the plan":["更新方案","計画を更新","계획 수정"],"Share it with the team":["发给团队","チームに共有","팀에 공유"],"Speaker 1":["发言人 1","話者1","발표자 1"],"Speaker 2":["发言人 2","話者2","발표자 2"],"Back to latest":["回到最新","最新に戻る","최신으로"],"Pause":["暂停","一時停止","일시 정지"],"Play":["播放","再生","재생"],"End":["结束","終了","종료"],"Replay":["重播","再生し直す","다시 재생"],"Microphone":["麦克风","マイク","마이크"],"Automatic":["自动选择","自動選択","자동 선택"],"MacBook microphone":["MacBook 麦克风","MacBookのマイク","MacBook 마이크"],"Mute":["静音","ミュート","음소거"],"Unmute":["取消静音","ミュート解除","음소거 해제"],"Let’s go over the new plan before we share it.":["发给大家之前，一起过一下新方案吧。","共有する前に、新しい計画を確認しましょう。","공유 전에 새 계획을 함께 살펴보죠."],"Sure. I moved the project timeline to the top.":["好，我把项目时间表移到了最上面。","はい。スケジュールを一番上に移しました。","네. 프로젝트 일정을 맨 위로 옮겼어요."],"Did you get a chance to show it to the team?":["给团队看过了吗？","チームには見せましたか？","팀에도 보여 줬나요?"],"Yes. They liked seeing the dates next to each step.":["看过了。大家都喜欢每一步旁边标上日期。","はい。各手順の横の日付が好評でした。","네. 단계 옆에 날짜가 있어 좋다고 했어요."],"Do we still need the second page?":["还需要第二页吗？","2ページ目はまだ必要ですか？","두 번째 페이지도 필요할까요?"],"No, the shorter version covers everything.":["不用了，精简版已经写全了。","いいえ。短い版で十分です。","아니요. 짧은 버전으로도 충분해요."],"The team likes the one-page plan.":["团队喜欢这一页纸的方案。","1ページの計画が好評です。","팀은 한 페이지 계획이 좋대요."],"I can share it. Who’s taking care of each step?":["我来发。每一步由谁负责？","私が共有します。各手順の担当は誰ですか？","제가 공유할게요. 각 단계는 누가 맡죠?"],"I’ll add the names and send it to you.":["我补上负责人名字，再发给你。","担当者名を入れてから送ります。","이름을 추가해서 보내 드릴게요."],"Each step needs an owner":["每一步都需要负责人","各手順に担当者が必要","단계별 담당자 필요"],"The draft lists the actions, but no one is assigned.":["草稿列出了行动项，但还没指定负责人。","草案には項目がありますが、担当者は未定です。","초안에 할 일은 있지만 담당자가 없어요."],"Ask who will take each step before sharing the plan.":["分享方案之前，先问清每一步由谁负责。","計画の共有前に、各手順の担当を確認しましょう。","공유 전에 각 단계의 담당자를 확인하세요."],"Agree on owners now":["现在确认分工","今のうちに担当を決める","지금 담당자 정하기"],"Both reviewers are here.":["两位评审人都在场。","レビュー担当者が二人とも参加しています。","검토자 두 분이 모두 참석했어요."],"Add a name beside each action while you talk.":["趁大家都在，给每一项填上负责人。","話しながら各項目に担当者名を記入しましょう。","논의하며 각 항목 옆에 이름을 적으세요."],"Review the updated draft":["复核修改稿","修正案を確認","수정 초안 검토"],"The team wants one page with clear owners.":["团队希望方案只占一页，分工明确。","チームは担当者を明記した1ページの計画を希望しています。","팀은 담당자가 명확한 한 페이지 계획을 원해요."],"Schedule a quick review before sending it out.":["发出前安排一次快速复核。","送信前に短い確認の時間を設けましょう。","보내기 전에 짧게 검토할 시간을 잡으세요."],"Share the revised plan":["分享更新后的方案","修正版を共有","수정된 계획 공유"],"Speaker 1 will add names. Speaker 2 will send the plan.":["发言人 1 补充负责人，发言人 2 发送方案。","話者1が名前を追加し、話者2が計画を送ります。","발표자 1이 이름을 추가하고 발표자 2가 계획을 보냅니다."],"Ask when the update will go out.":["问问更新后的方案何时发出。","修正版をいつ送るか確認しましょう。","수정본을 언제 보낼지 물어보세요."],"The draft is missing names":["草稿缺少负责人","担当者名が未記入","담당자 이름 누락"],"The steps are clear, but responsibilities are not.":["步骤已经明确，分工还没定。","手順は明確ですが、分担が未定です。","단계는 분명하지만 역할은 정해지지 않았어요."],"Add a name beside each action.":["在每一项旁写上负责人。","各項目に担当者名を添えましょう。","각 항목 옆에 담당자를 적으세요."],"Keep the format simple":["保持版式简洁","形式はシンプルに","간단한 형식 유지"],"The team likes the short format.":["团队喜欢精简的形式。","短い形式が好評です。","팀은 짧은 형식을 좋아해요."],"Add names to the existing plan without a second page.":["直接在原方案中加上名字，不必另起一页。","ページを増やさず、今の計画に名前を追記しましょう。","페이지를 추가하지 말고 기존 계획에 이름을 적으세요."],"Confirm the handoff":["确认交接安排","引き継ぎを確認","인계 확인"],"The plan needs an owner for each step.":["方案中的每一步都需要负责人。","計画の各手順に担当者が必要です。","계획의 각 단계에 담당자가 필요해요."],"Who will update the plan, and who will share it?":["谁来更新方案，谁负责分享？","更新と共有は誰が担当しますか？","수정과 공유는 누가 담당할까요?"],"Keep the plan to one page. Add an owner for each step.":["方案保持一页，每一步都标注负责人。","計画は1ページにまとめ、各手順に担当者を記入しましょう。","계획을 한 페이지로 유지하고 단계별 담당자를 적으세요."],"Ask when the team will get the updated plan.":["问问团队何时能收到更新后的方案。","修正版がいつチームに届くか確認しましょう。","팀이 수정본을 언제 받을지 확인하세요."],"Explore the meeting":["体验会议演示","会議デモを見る","회의 데모 보기"],"Close meeting demo":["收起会议演示","会議デモを閉じる","회의 데모 닫기"],"One meeting with":["开会，试试","会議で体験する","회의에서 만나는"],"Clare.":["议小豆","Clare","Clare"],"Bring a previous decision, a draft and an open question into one brief before the call.":["开会前，把上次的决定、草稿和待解决的问题整理成一份简报。","前回の決定事項や草案、未解決の課題を会議前に一つにまとめます。","지난 결정과 초안, 미해결 질문을 회의 전에 브리핑 하나로 정리하세요."],"See the live transcript and catch an unanswered question while everyone is still in the room.":["跟着实时转录查看讨论，趁大家还在，问清没解决的问题。","文字起こしを見ながら、会議中に未回答の質問に気づけます。","실시간 기록을 보며 회의가 끝나기 전에 답이 빠진 질문을 찾아보세요."],"Ask about a decision or a deadline and find the moment it came up.":["直接问决定或截止时间，定位到当时的对话。","決定事項や期限について質問し、発言のあった箇所を確認できます。","결정이나 기한을 질문하고 해당 발언을 찾아보세요."],"Review the decisions and check off follow-ups as the team gets to work.":["回顾会议决定，逐项勾选已完成的跟进事项。","決定事項を振り返り、対応が終わったタスクをチェックできます。","결정 사항을 검토하고 완료한 후속 업무를 체크하세요."],"Launch plan review":["上线方案评审","リリース計画の確認","출시 계획 검토"],"Where we left off":["上次进展","前回までのまとめ","지난 논의 요약"],"Last week, the team agreed to a one-page plan. The draft is ready, but the team still needs someone to send it.":["上周，大家决定把方案整理成一页。草稿已经写好，还需要确定由谁发送。","先週、計画を1ページにまとめることで合意しました。草案はできましたが、送付担当が未定です。","지난주에 계획을 한 페이지로 정리하기로 했어요. 초안은 준비됐지만 발송 담당자는 아직 정해지지 않았어요."],"Today’s decision":["今天要决定","今日決めること","오늘 결정할 사항"],"Who will send the final version, and when?":["谁来发送最终版，什么时候发？","最終版は誰がいつ送りますか？","최종본은 누가 언제 보낼까요?"],"Previous meeting":["上次会议","前回の会議","지난 회의"],"Launch plan":["上线方案","リリース計画","출시 계획"],"The team agreed to keep the launch plan to one page.":["团队决定把上线方案控制在一页内。","リリース計画は1ページにまとめることで合意しました。","출시 계획을 한 페이지로 정리하기로 했어요."],"The draft lists three steps, but no one is assigned to send it.":["草稿列出了三个步骤，但还没人负责发送。","草案には3つの手順がありますが、送付担当が未定です。","초안에 세 단계가 있지만 발송 담당자가 없어요."],"Looks good. Let’s send it to the team.":["看起来不错，发给团队吧。","いいですね。チームに送りましょう。","좋네요. 팀에 보내죠."],"Who will send the plan, and when?":["谁来发方案，什么时候发？","計画は誰がいつ送りますか？","계획은 누가 언제 보낼까요?"],"I’ll send it today by 5 pm.":["我今天下午五点前发。","今日の17時までに私が送ります。","오늘 오후 5시까지 제가 보낼게요."],"Continue meeting":["继续会议","会議を続ける","회의 계속"],"Who’s sending the plan?":["谁负责发方案？","計画を送るのは誰ですか？","계획은 누가 보내나요?"],"Maya will send the one-page plan to the team today by 5 pm.":["Maya 会在今天下午五点前把一页纸方案发给团队。","Mayaが今日の17時までに1ページの計画をチームへ送ります。","Maya가 오늘 오후 5시까지 한 페이지 계획을 팀에 보냅니다."],"“I’ll send it today by 5 pm.”":["“我今天下午五点前发。”","「今日の17時までに私が送ります。」","“오늘 오후 5시까지 제가 보낼게요.”"],"What did we decide?":["我们定了什么？","何が決まりましたか？","무엇을 결정했나요?"],"The team approved the one-page plan and agreed to share it today.":["团队通过了一页纸方案，并决定今天分享。","1ページの計画が承認され、本日共有することになりました。","한 페이지 계획을 승인하고 오늘 공유하기로 했어요."],"“Looks good. Let’s send it to the team.”":["“看起来不错，发给团队吧。”","「いいですね。チームに送りましょう。」","“좋네요. 팀에 보내죠.”"],"Copy":["复制","コピー","복사"],"Copied":["已复制","コピー済み","복사됨"],"Selected":["已选中","選択済み","선택됨"],"Decision":["决定","決定事項","결정 사항"],"The one-page launch plan is approved. Maya will send it to the team by 5 pm today.":["一页纸上线方案已通过。Maya 会在今天下午五点前发给团队。","1ページのリリース計画が承認されました。Mayaが本日17時までにチームへ送ります。","한 페이지 출시 계획이 승인됐어요. Maya가 오늘 오후 5시까지 팀에 보냅니다."],"Add the owners’ names":["补充负责人姓名","担当者名を追加","담당자 이름 추가"],"Send the final plan":["发送最终方案","最終版を送付","최종 계획 발송"],"From your desk to the meeting room.":["从工位到会议室","デスクでも、会議室でも。","책상에서 회의실까지"],"Follow the conversation by speaker. Check the exact words behind a decision.":["按发言人查看对话，核对做决定时的原话。","話者ごとに会話を追い、決定のもとになった発言を確認できます。","화자별로 대화를 따라가며 결정 당시의 발언을 확인하세요."],"See the live meeting":["体验实时会议","会議デモを見る","실시간 회의 보기"],"Keep project files and past meetings together so Clare can bring earlier decisions into the conversation.":["把项目文件和过往会议放在一起，让议小豆在讨论中提醒你之前的决定。","プロジェクト資料と過去の会議をまとめると、Clareが以前の決定事項を会話に役立てます。","프로젝트 파일과 지난 회의를 한곳에 모으면 Clare가 이전 결정을 대화에 활용해요."],"Explore plans":["查看套餐","プランを見る","요금제 보기"],"Mobile and recorder":["手机与录音机","モバイルとレコーダー","모바일 앱과 레코더"],"Capture conversations on your phone or use a dedicated recorder for in-person meetings.":["用手机记录对话，或用专用录音机录制线下会议。","スマートフォンで会話を記録したり、対面の会議で専用レコーダーを使ったりできます。","휴대전화로 대화를 기록하거나 대면 회의에서 전용 레코더를 사용하세요."],"See devices":["查看设备","デバイスを見る","기기 보기"],"Copy meeting notes":["复制会议纪要","議事録をコピー","회의록 복사"],"Clare for":["议小豆","Clare","Clare"],"Enterprise.":["企业版","法人向け","기업용"],"Give everyone a clear record of what the team decided, who’s responsible and what happens next.":["让每个人都能清楚看到团队做了哪些决定、由谁负责、下一步做什么。","チームの決定事項、担当者、次のステップを明確に記録し、全員で共有できます。","팀의 결정과 담당자, 다음 단계를 누구나 명확히 확인할 수 있도록 기록하세요."],"Talk to sales":["咨询销售","営業に相談","영업팀 문의"],"View pricing":["查看价格","料金を見る","요금제 보기"],"Launch review":["上线评审","リリースの確認","출시 검토"],"Start with a pilot in two offices. Review feedback before expanding to the rest of the team.":["先在两个办公室试点。收集反馈后，再考虑推广到整个团队。","まず2拠点で試験運用し、フィードバックを確認してからチーム全体へ展開します。","두 곳의 사무실에서 시범 운영한 뒤 의견을 검토하고 팀 전체로 확대합니다."],"Jon will prepare the rollout plan. Maya will schedule the review for Friday.":["Jon 负责准备推广计划，Maya 负责安排周五的评审会。","Jonが導入計画を作成し、Mayaが金曜日のレビューを設定します。","Jon이 도입 계획을 준비하고 Maya가 금요일 검토 일정을 잡습니다."],"Prepare the rollout plan":["准备推广计划","導入計画を作成","도입 계획 준비"],"Schedule Friday’s review":["安排周五的评审","金曜のレビューを設定","금요일 검토 예약"],"Collect pilot feedback":["收集试点反馈","試験運用の意見を収集","시범 운영 의견 수집"],"Plan your rollout.":["规划企业部署","導入計画を立てる","도입 계획 세우기"],"Start with your team size, meeting hours and where Clare needs to run.":["从团队规模、会议时长和议小豆的部署环境开始。","チームの規模、会議時間、Clareを利用する環境から考えましょう。","팀 규모와 회의 시간, Clare를 사용할 환경부터 확인하세요."],"Request a demo":["预约演示","デモを予約","데모 신청"],"Members and meeting capacity":["成员与会议容量","メンバー数と会議規模","구성원 및 회의 용량"],"Estimate your monthly meeting hours and how many meetings run at once. We’ll use those numbers to scope access for your teams and administrators.":["估算每月会议总时长和同时进行的会议数量。我们将据此规划团队和管理员的使用权限。","毎月の会議時間と同時開催数をお知らせください。チームと管理者の利用範囲を一緒に検討します。","월별 회의 시간과 동시 진행 회의 수를 예상해 주세요. 이를 바탕으로 팀과 관리자의 이용 범위를 설계합니다."],"Deployment and data requirements":["部署和数据要求","導入環境とデータ要件","배포 및 데이터 요건"],"Discuss private deployment and model routing with us. We’ll review where meeting data can be processed and which models your organization can use.":["与我们讨论私有化部署与模型路由。我们会一起确认会议数据可在哪些环境中处理，以及组织可以使用哪些模型。","プライベート環境への導入やモデルの振り分けについてご相談ください。会議データを処理できる場所と利用可能なモデルを確認します。","비공개 배포 및 모델 라우팅을 상담하세요. 회의 데이터 처리 위치와 조직에서 사용할 수 있는 모델을 검토합니다."],"Integrations and support":["系统集成与支持","連携とサポート","연동 및 지원"],"Show us where meeting notes and follow-ups need to go. We’ll scope integrations, support and service levels with your team.":["告诉我们纪要和跟进事项需要同步到哪里，我们会和团队一起确定集成方式、支持范围与服务等级。","議事録やフォローアップの共有先をお知らせください。連携先やサポート範囲、サービスレベルを一緒に検討します。","회의록과 후속 업무를 전달할 곳을 알려 주세요. 팀과 함께 연동 범위, 지원 및 서비스 수준을 정합니다."],"Talk through a pilot.":["聊聊试点方案","試験導入のご相談","시범 운영 상담"],"Tell us about one meeting you’d like to improve.":["告诉我们，你最想改善哪一场会议。","改善したい会議についてお聞かせください。","개선하고 싶은 회의 한 가지를 알려 주세요."],"Contact sales":["联系销售","営業に問い合わせる","영업팀에 연락하기"],"Plans and":["套餐与","プランと","플랜 및"],"pricing.":["价格","料金","요금"],"Free":["免费版","無料プラン","무료"],"60 minutes every week":["每周 60 分钟","毎週60分","매주 60분"],"Start for free":["免费开始","無料で始める","무료로 시작하기"],"Live transcription":["实时转录","リアルタイム文字起こし","실시간 기록"],"Live Assist and meeting notes":["实时辅助与会议纪要","ライブ支援と議事録","실시간 지원 및 회의록"],"Clare Membership":["议小豆会员","Clare 会員","Clare 멤버십"],"/ month":["/ 月","/ 月","/ 월"],"12 hours every month":["每月 12 小时","毎月12時間","매월 12시간"],"View membership":["查看会员","メンバーシップを見る","멤버십 보기"],"Everything in Free":["免费版全部功能","無料プランの全機能","무료 플랜의 모든 기능"],"Read text aloud":["朗读文本","テキストの読み上げ","텍스트 읽어주기"],"Publish to Feishu Docs":["发布到飞书文档","Feishu Docsに公開","Feishu Docs에 게시"],"Clare Membership Plus":["议小豆会员 Plus","Clare 会員 Plus","Clare 멤버십 Plus"],"24 hours every month":["每月 24 小时","毎月24時間","매월 24시간"],"View Plus":["查看 Plus","Plusを見る","Plus 보기"],"Everything in Membership":["会员全部功能","メンバーシップの全機能","멤버십의 모든 기능"],"Meeting materials and knowledge base":["会议资料与知识库","会議資料とナレッジベース","회의 자료 및 지식 베이스"],"Memory across meetings":["跨会议记忆","過去の会議内容の記憶","이전 회의 내용 기억"],"All prices in CNY.":["所有价格均以人民币计。","すべて中国人民元（CNY）での表示です。","모든 금액은 중국 위안화(CNY) 기준입니다."],"Custom pricing for team access, integrations and private deployment.":["根据团队规模、系统集成和私有化部署需求定价。","チームでの利用、連携、プライベート環境への導入に応じた個別料金です。","팀 이용 범위와 연동, 비공개 배포에 맞춰 견적을 제공합니다."],"Explore Enterprise":["了解企业版","法人向けプランを見る","기업용 살펴보기"],"Pricing questions":["价格常见问题","料金に関するよくある質問","요금 관련 자주 묻는 질문"],"How does the free hour work?":["每周的免费时长怎么算？","無料の1時間はどう使えますか？","무료 1시간은 어떻게 사용하나요?"],"Free includes 60 minutes per week. A single meeting can run for up to 60 minutes. Your allowance resets each Monday at midnight in Shanghai, and unused minutes don’t carry over.":["免费版每周可使用 60 分钟，单场会议最长 60 分钟。额度在北京时间每周一零点重置，未用完的时长不累积。","無料プランでは毎週60分まで利用でき、1回の会議の上限も60分です。毎週月曜の午前0時（上海時間）にリセットされ、未使用分は繰り越せません。","무료 플랜은 매주 60분을 제공하며 한 회의당 최대 60분까지 이용할 수 있어요. 매주 월요일 자정(상하이 기준)에 초기화되며 남은 시간은 이월되지 않아요."],"What does Plus add?":["Plus 多了哪些功能？","Plusでは何が追加されますか？","Plus에는 무엇이 추가되나요?"],"Plus includes 24 hours each month. You can bring project materials into a meeting, use your knowledge base and ask Clare about earlier meetings.":["Plus 每月包含 24 小时。你可以在会议中使用项目资料和知识库，还能向议小豆询问过往会议的内容。","Plusは毎月24時間利用できます。会議にプロジェクト資料を持ち込み、ナレッジベースを活用して、過去の会議についてClareに質問できます。","Plus는 매월 24시간을 제공합니다. 회의에 프로젝트 자료를 가져오고 지식 베이스를 사용하며 Clare에게 지난 회의에 대해 질문할 수 있어요."],"Can I buy more hours?":["可以加购时长吗？","利用時間を追加できますか？","시간을 추가 구매할 수 있나요?"],"Clare Membership and Membership Plus customers can add five hours for ¥25. Enterprise usage is set by contract.":["议小豆会员和会员 Plus 用户可以花 25 元加购 5 小时。企业版用量以合同为准。","Clare メンバーシップおよびPlusでは、25元で5時間追加できます。法人向けプランの利用時間は契約により異なります。","Clare 멤버십과 멤버십 Plus는 25위안에 5시간을 추가할 수 있어요. 기업용은 계약에 따라 정해집니다."],"How do I choose a plan for my organization?":["如何为团队选套餐？","組織に合ったプランはどれですか？","조직에 적합한 요금제를 어떻게 고르나요?"],"For shared access, concurrent meetings or private deployment,":["如需多人共用、并发会议或私有化部署，请","共同利用や会議の同時開催、プライベート環境への導入をご希望の場合は、","공동 이용, 동시 회의 또는 비공개 배포가 필요하다면"],"explore Enterprise":["了解企业版","法人向けプラン","기업용 플랜 안내"],"or":["或","または","또는"],"contact sales":["联系销售","営業窓口","영업팀을 통해"],"for a quote.":["获取报价。","でお見積もりをご依頼ください。","견적을 받으세요."],"Ask about this meeting":["询问这场会议","この会議について質問","이 회의에 대해 질문하기"],"Ask a follow-up":["继续追问","続けて質問","이어서 질문하기"],"Clare is thinking":["议小豆正在思考","Clareが考えています","Clare가 생각 중입니다"],"All five tasks are complete.":["五项待办都已完成。","5件すべて完了しました。","할 일 다섯 개를 모두 완료했어요."],"Completed so far —":["已完成的事项有","完了済みの項目は","완료한 항목은　"],"No tasks have been checked off yet.":["还没有勾选已完成的待办。","まだ完了したタスクはありません。","아직 완료로 표시한 할 일이 없어요."],"You agreed to keep the plan to one page. The team wants to know who owns each step.":["大家决定把方案控制在一页内。团队想知道每一步具体由谁负责。","計画を1ページにまとめることで合意しました。チームは各手順の担当者を確認したいと考えています。","계획을 한 페이지로 정리하기로 했어요. 팀은 각 단계의 담당자가 누구인지 알고 싶어 해요."],"No deadline was set. The plan needs updating after the meeting, before it goes to the team.":["还没定截止时间。会后先更新方案，再发给团队。","期限は未定です。会議後に計画を更新してからチームに共有します。","기한은 정하지 않았어요. 회의 후 계획을 수정한 뒤 팀에 공유해야 해요."],"{n} of {all} tasks are done. {left} left.":["共 {all} 项待办，已完成 {n} 项，还剩 {left} 项。","全{all}件のうち{n}件が完了し、残りは{left}件です。","전체 {all}개 중 {n}개를 완료했고 {left}개가 남았어요."],"The action owners need confirming. One person will update the plan and the other will share it.":["还需要确认分工。一人更新方案，另一人负责分享。","担当者は確認中です。一人が計画を更新し、もう一人が共有します。","담당자를 확인해야 해요. 한 명은 계획을 수정하고 다른 한 명은 공유합니다."],"Keep the plan to one page and put a name next to each action.":["把方案控制在一页内，每项任务旁标明负责人。","計画を1ページにまとめ、各項目に担当者名を添えます。","계획을 한 페이지로 정리하고 각 업무 옆에 담당자 이름을 적으세요."],"The next steps are clear, but ownership is missing. Ask who will take each action before sharing the plan.":["下一步已经明确，但还没定负责人。分享方案前，先确认每项任务由谁负责。","次の作業は明確ですが、担当者が未定です。計画の共有前に分担を確認しましょう。","다음 단계는 분명하지만 담당자가 없어요. 계획을 공유하기 전에 각 업무를 누가 맡을지 확인하세요."],"I can recap the plan or check your open tasks.":["我可以帮你回顾方案，或查看未完成的待办。","計画の要約や未完了タスクの確認ができます。","계획을 요약하거나 남은 할 일을 확인해 드릴게요."],"The draft may never reach the team if no one owns the handoff.":["如果不指定交接人，草稿可能迟迟发不到团队手里。","引き継ぎ担当を決めないと、草案がチームに届かないかもしれません。","인계 담당자가 없으면 초안이 팀에 전달되지 않을 수 있어요."],"Both reviewers are here. Agree on owners now to avoid another meeting.":["两位评审人都在，趁现在敲定分工，就不用再开一次会。","二人がそろった今、担当を決めれば再度集まる必要がありません。","검토자가 모두 있을 때 담당자를 정하면 추가 회의를 줄일 수 있어요."],"Schedule a short review once the names are in the draft.":["把负责人写进草稿后，安排一次简短复核。","担当者名を記入したら、短いレビューを設定しましょう。","초안에 이름을 넣고 간단히 검토할 시간을 잡으세요."],"Assign each step, update the plan, then share it with the team.":["逐项明确分工，更新方案，再分享给团队。","担当者を決め、計画を更新してからチームに共有します。","담당자를 정하고 계획을 수정한 뒤 팀에 공유하세요."],"The shorter plan is much easier to read. We should keep it to one page.":["精简版读起来清楚多了，还是保留一页吧。","短い計画はずっと読みやすいです。1ページにまとめましょう。","짧은 계획이 훨씬 읽기 편해요. 한 페이지로 유지하죠."],"I can follow the order of the steps. I just can’t tell which ones are mine.":["步骤的顺序我明白了，只是不清楚哪些归我负责。","手順の順番はわかりますが、どれが自分の担当かわかりません。","순서는 이해되는데 제가 맡을 단계가 뭔지 모르겠어요."],"Could we put a name beside each step before we circulate the plan?":["发给大家之前，能不能给每一步标上负责人？","配布する前に各手順の横に担当者名を入れませんか？","계획을 돌리기 전에 각 단계 옆에 이름을 넣을까요?"],"Once the draft is ready, let’s send everyone the same version.":["草稿准备好后，给所有人发同一个版本吧。","草案ができたら、全員に同じ版を送りましょう。","초안이 준비되면 모두에게 같은 버전을 보내죠."],"Team plan · Working draft Review the feedback, confirm who owns each action, then send the revised plan to the team.":["团队方案 · 草稿\n\n查看反馈，确认每项行动的负责人，然后把修订版发给团队。","チーム計画・草案\n\n意見を確認して担当を決め、修正版をチームに送ります。","팀 계획 · 초안\n\n의견과 담당자를 확인하고 수정한 계획을 팀에 보냅니다."],"Project guidelines Keep the plan to one page. Each action needs a named owner so the team knows who to contact.":["项目规范\n\n方案只用一页。每项行动都标明负责人，方便团队联系。","プロジェクト指針\n\n計画は1ページにまとめ、連絡先がわかるよう各項目に担当者名を入れます。","프로젝트 지침\n\n계획은 한 페이지로 작성하고 팀에서 연락할 수 있도록 담당자를 적으세요."],"Last review · Dec 15 The team agreed to shorten the plan. The revised draft is ready, but the owners still need to be confirmed.":["上次评审 · 12 月 15 日\n\n团队同意精简方案。修订稿已经准备好，负责人还有待确认。","前回のレビュー・12月15日\n\n計画の短縮で合意しました。修正案は完成し、担当者は確認中です。","지난 검토 · 12월 15일\n\n계획을 줄이기로 합의했어요. 수정본은 준비됐지만 담당자는 확인이 필요해요."],"Speaker 1 Can we keep the plan to a single page? Speaker 2 Yes. Let’s check that everyone knows which steps they own.":["发言人 1　能把方案控制在一页内吗？\n\n发言人 2　可以。再确认一下大家是否都清楚自己的分工。","話者1　計画を1ページにできますか？\n\n話者2　はい。全員が担当を把握しているか確認しましょう。","발표자 1　계획을 한 페이지로 만들 수 있을까요?\n\n발표자 2　네. 모두 담당 단계를 알고 있는지 확인하죠."],"Close":["关闭","閉じる","닫기"],"Save as text":["保存为文本","テキストで保存","텍스트로 저장"],"Email":["发送邮件","メール","이메일"],"Share":["分享","共有","공유"],"Select and copy":["选择并复制","選択してコピー","선택 후 복사"],"Clare home":["议小豆首页","Clare ホーム","Clare 홈"],"Main":["主导航","メインナビゲーション","기본 메뉴"],"Menu":["菜单","メニュー","메뉴"],"Meet Clare. Your Personal AI Meeting Advisor":["认识议小豆，你的专属 AI 会议顾问","Clareのご紹介。あなた専用のAI会議アドバイザー","Clare를 소개합니다. 나만의 AI 회의 어드바이저"],"Wave to Clare":["向议小豆挥手","Clareに手を振る","Clare에게 손 흔들기"],"Meeting views":["会议视图","会議ビュー","회의 화면"],"Meeting progress":["会议进度","会議の進行状況","회의 진행 상황"],"Two people in a video meeting":["两人视频会议","2人のビデオ会議","두 사람의 화상 회의"],"Pause meeting":["暂停会议","会議を一時停止","회의 일시 정지"],"Play meeting":["播放会议","会議を再生","회의 재생"],"Replay meeting":["重播会议","会議を再生し直す","회의 다시 재생"],"Meeting workspace":["会议工作台","会議スペース","회의 작업 공간"],"Collapse advisor panel":["收起顾问面板","アドバイザーを閉じる","어드바이저 접기"],"Expand advisor panel":["展开顾问面板","アドバイザーを開く","어드바이저 펼치기"],"Meeting advisor":["会议顾问","会議アドバイザー","회의 어드바이저"],"Choose a prompt":["选择提示","ヒントを選択","제안 선택"],"Close prompts":["关闭提示","ヒントを閉じる","제안 닫기"],"Close Ask Clare":["关闭问议小豆","Clareへの質問を閉じる","Clare 질문 닫기"],"Ask Clare conversation":["与议小豆的对话","Clareとの会話","Clare와의 대화"],"Send message":["发送消息","送信","메시지 전송"],"{n} open tasks":["{n} 项未完成待办","未完了のタスク{n}件","남은 할 일 {n}개"],"Sort by due time":["按时间排序","期限順に並べ替え","기한순 정렬"],"Edit speaker name":["编辑发言人姓名","話者名を編集","발표자 이름 수정"],"Speaker name":["发言人姓名","話者名","발표자 이름"],"Microphone settings":["麦克风设置","マイク設定","마이크 설정"],"Microphone muted":["麦克风已静音","マイクはミュート中","마이크 음소거됨"],"End meeting":["结束会议","会議を終了","회의 종료"],"Demo microphone":["演示麦克风","デモ用マイク","데모 마이크"],"JD.com · Retail distribution":["京东 · 零售渠道","JD.com · 小売流通","JD.com · 소매 유통"],"SSPAI · Editorial and community distribution":["少数派 · 内容与社区推广","SSPAI · 編集とコミュニティ配信","SSPAI · 콘텐츠 및 커뮤니티 배포"],"Waigaoqiao Group · Live interpretation pilot":["外高桥集团 · 实时口译试点","外高橋集団 · リアルタイム通訳の試験運用","와이가오차오 그룹 · 실시간 통역 시범 운영"],"Zhejiang University · Workshop interpretation pilot":["浙江大学 · 研讨会口译试点","浙江大学 · ワークショップ通訳の試験運用","저장대학교 · 워크숍 통역 시범 운영"],"World Bank Group · Workshop interpretation pilot":["世界银行集团 · 研讨会口译试点","世界銀行グループ · ワークショップ通訳の試験運用","세계은행그룹 · 워크숍 통역 시범 운영"],"Feishu · App marketplace":["飞书 · 应用市场","Feishu · アプリ市場","Feishu · 앱 마켓"],"Google · Proposed marketing collaboration":["Google · 拟议市场推广合作","Google · マーケティング提携案","Google · 마케팅 협업 제안"],"App Store · App distribution":["App Store · 应用分发","App Store · アプリ配信","App Store · 앱 배포"],"Play logos":["播放标志轮播","ロゴのスクロールを再開","로고 재생"],"Pause logos":["暂停标志轮播","ロゴのスクロールを一時停止","로고 일시 정지"],"Before, during and after your meeting":["会前、会中与会后","会議の前・会議中・会議の後","회의 전, 중, 후"],"Meeting stages":["会议阶段","会議の段階","회의 단계"],"Mute microphone":["麦克风静音","マイクをミュート","마이크 끄기"],"Unmute microphone":["取消麦克风静音","マイクのミュートを解除","마이크 켜기"],"Pause recording":["暂停录音","録音を一時停止","녹음 일시 정지"],"Resume recording":["继续录音","録音を再開","녹음 재개"],"Copy summary":["复制摘要","要約をコピー","요약 복사"],"Share summary":["分享摘要","要約を共有","요약 공유"],"Copy transcript":["复制转录","文字起こしをコピー","기록 복사"],"Share transcript":["分享转录","文字起こしを共有","기록 공유"],"Copy tasks":["复制待办","タスクをコピー","할 일 복사"],"Share tasks":["分享待办","タスクを共有","할 일 공유"],"View Clare for mobile home screen":["查看议小豆手机首页","Clare モバイル版のホーム画面を見る","Clare 모바일 홈 화면 보기"],"View Clare Recorder home screen":["查看议小豆录音机首页","Clare レコーダーのホーム画面を見る","Clare 레코더 홈 화면 보기"],"Clare for mobile home screen":["议小豆手机首页","Clare モバイル版のホーム画面","Clare 모바일 홈 화면"],"Clare Recorder home screen":["议小豆录音机首页","Clare レコーダーのホーム画面","Clare 레코더 홈 화면"],"Close preview":["关闭预览","プレビューを閉じる","미리보기 닫기"],"macOS downloads":["下载 macOS 版","macOS版をダウンロード","macOS 다운로드"],"Download Clare for Mac with Apple silicon":["下载议小豆 Mac 版（Apple 芯片）","Mac用Clare（Appleシリコン）をダウンロード","Apple Silicon Mac용 Clare 다운로드"],"Download Clare for Mac with Intel":["下载议小豆 Mac 版（Intel 芯片）","Mac用Clare（Intel）をダウンロード","Intel Mac용 Clare 다운로드"],"Install Clare for iOS via TestFlight":["通过 TestFlight 安装议小豆 iOS 版","TestFlightでiOS版Clareをインストール","TestFlight로 iOS용 Clare 설치"],"Download Clare for Android":["下载议小豆安卓版","Android版Clareをダウンロード","Android용 Clare 다운로드"],"Open the Clare web app":["打开议小豆网页版","ウェブ版Clareを開く","Clare 웹 앱 열기"],"Footer":["页脚导航","フッター","하단 메뉴"],"Read voice note 1":["查看语音笔记 1","音声メモ1を読む","음성 메모 1 읽기"],"Voice note 1":["语音笔记 1","音声メモ1","음성 메모 1"],"Read voice note 2":["查看语音笔记 2","音声メモ2を読む","음성 메모 2 읽기"],"Voice note 2":["语音笔记 2","音声メモ2","음성 메모 2"],"Read voice note 3":["查看语音笔记 3","音声メモ3を読む","음성 메모 3 읽기"],"Voice note 3":["语音笔记 3","音声メモ3","음성 메모 3"],"Read voice note 4":["查看语音笔记 4","音声メモ4を読む","음성 메모 4 읽기"],"Voice note 4":["语音笔记 4","音声メモ4","음성 메모 4"],"Meeting examples":["会议示例","会議の例","회의 예시"],"Meeting examples controls":["切换会议示例","会議の例を切り替える","회의 예시 전환"],"Clare devices":["议小豆设备","Clareのデバイス","Clare 기기"],"Clare devices controls":["切换设备","デバイスを切り替える","기기 전환"],"Previous slide":["上一张","前へ","이전"],"Next slide":["下一张","次へ","다음"]}
 Object.assign(phrases,{
+ "Keep it to one page.":["方案精简到一页。","計画は1ページに。","계획은 한 페이지로."],
+ "Who owns each step?":["谁负责哪一步？","各工程の担当は？","단계별 담당자는?"],
+ "I’ll update the plan.":["我来改方案。","私が修正します。","제가 수정할게요."],
+ "I’ll send it out.":["我发给大家。","私が共有します。","제가 공유할게요."],
+ "When will you send it?":["打算什么时候发？","共有はいつですか？","언제 공유할 건가요?"],
+ "Send it to the team":["发给团队","チームに共有","팀에 공유"],
+ "Keep notes, files and audio together.":["把录音、文件和笔记放在一起","録音もファイルもまとめて確認","녹음과 파일, 메모를 한곳에 모으세요"],
+ "See what’s settled and what’s open.":["哪些已定，哪些还要谈","決まったことと未決の議題を確認","결정된 내용과 남은 안건을 확인하세요"],
+ "Live transcripts, speaker by speaker.":["实时转写，标明谁在说话","話者ごとにリアルタイムで文字起こし","발언자별로 실시간 기록해요"],
+ "Clare suggests what to ask next.":["议小豆帮你找到值得追问的细节","Clareが次の質問を提案","Clare가 다음 질문을 제안해요"],
+ "Get a to-do list for each person.":["按负责人整理会后待办","担当者ごとに次の作業を整理","담당자별로 할 일을 정리해요"],
+ "Get live advice.":["会中实时提醒","会話に合わせて提案","실시간 조언"],
+ "See who does what.":["分工一目了然","担当がひと目でわかる","담당 업무를 한눈에"],
  "Keep the plan to one page.":["方案精简到一页。","計画は1ページにまとめましょう。","계획은 한 페이지로 정리하세요."],
  "Assign each step an owner.":["明确每一步的负责人。","各手順の担当者を決めましょう。","단계별 담당자를 정하세요."],
  "Set a date to share the plan.":["定好方案的发送时间。","計画の共有日を決めましょう。","계획을 공유할 날을 정하세요."]
@@ -2478,6 +2559,8 @@ function makeJourney(){
  const status='<b aria-hidden="true">'+uiIcon('check',16)+'</b>'
  const inputs=colors.map((c,i)=>'<button type="button" data-material="'+i+'" aria-label="Read voice note '+(i+1)+'" class="j-token j-voice">'+avatar(i)+wave(i)+'<b aria-hidden="true"></b></button>').join('')+
  materials.map(([icon,name,c],i)=>'<button type="button" data-material="'+(i+4)+'" class="j-token j-file">'+badge(icon,c)+'<span>'+name+'</span>'+status+'</button>').join('')
+ const materialsCard=`<div class="j-face j-source"><div class="j-source-heading">${uiIcon('folder-open',28)}Meeting materials</div><span class="j-label">Voice notes</span></div>`
+ if(mobile)return phoneStory(chapter,[materialsCard,...phoneReels(brand,badge,wave)],inputs)
  const nav=chapters.map(([section,items],i)=>`<div class="j-group" data-chapter="${i}">
     <button class="j-group-title" type="button" data-chapter-start="${items[0]}"><span>${section.split(" ")[0]}</span><span class="j-suffix"> the meeting</span></button>
     <div class="j-items">${items.map(k=>`<button type="button" data-jump="${k}" aria-controls="moment-${k}">${steps[k][0]}</button>`).join('')}</div></div>`).join('')
@@ -2496,7 +2579,7 @@ function makeJourney(){
  const recorder=time=>`<div class="j-recorder"><button type="button" class="j-audio" aria-label="Mute microphone">${uiIcon('mic',19)}</button><span class="j-timer">${time}</span>${wave(0,33)}<button type="button" class="j-stop" aria-label="Pause recording">${uiIcon('pause',18)}</button></div>`
 
  const cards=[
-  `<div class="j-face j-source"><div class="j-source-heading">${uiIcon('folder-open',28)}Meeting materials</div><span class="j-label">Voice notes</span></div>`,
+  materialsCard,
   `<div class="j-face j-brief">
     <div class="j-sheets"><article class="j-glass">
      <header>${brand(28)}Meeting brief<time>Dec 16</time></header>
@@ -2538,7 +2621,6 @@ function makeJourney(){
     ${brand(124,'notes.png')}
    </div>`
  ]
- if(mobile)return phoneStory(chapter,cards,inputs)
  const deck=cards.map((card,i)=>`<div class="j-leaf j-slide" data-slot="${i?'right':'here'}" role="group" aria-label="${steps[i][0]}" ${i?'inert':''}>
     <div class="j-shell"><div class="j-tone" style="transform:translateX(-${i*73}px)"></div><div class="j-body">${card}</div></div>
     ${i===0?'<div class="j-sources">'+inputs+'</div>':''}
@@ -2628,8 +2710,7 @@ async function copyText(text){
  try{return document.execCommand('copy')}catch{return false}
  finally{box.remove();focus?.focus({preventScroll:true})}
 }
-function initCards(root){
- const state=advisorState
+function bindMaterials(root){
  const excerpts=[
   'The shorter plan is much easier to read. We should keep it to one page.',
   'I can follow the order of the steps. I just can’t tell which ones are mine.',
@@ -2644,6 +2725,10 @@ function initCards(root){
   button.setAttribute('aria-haspopup','dialog')
   button.onclick=()=>showDocument(i<4?'Voice note '+(i+1):button.textContent,excerpts[i])
  })
+}
+function initCards(root){
+ bindMaterials(root)
+ const state=advisorState
  const suggestions=[
   'The draft may never reach the team if no one owns the handoff.',
   'Both reviewers are here. Agree on owners now to avoid another meeting.',
@@ -2919,7 +3004,53 @@ function phoneCarousel(root,label,onChange,onProgress){
  return {go,layout,get interacted(){return interacted},dispose(){turns?.cancel()}}
 }
 
+// Each phone reel tells one part of the same meeting, without nested controls.
+function phoneReels(brand,badge,wave){
+ const speaker=i=>`<span class="j-person" role="img" aria-label="Speaker ${i+1}"
+   style="background-image:url(${inlineImages['meeting.jpg']});background-position:${i?'85%':'15%'} 16%"></span>`
+ const reply='I’ll send it out.'
+ const line=(i,text)=>`<div class="reel-line reel-paper">
+   <div class="reel-speaker">${speaker(i)}${wave(i,28)}</div><p>${text}</p>
+ </div>`
+ return [
+  `<div class="phone-reel">
+    <article class="reel-paper reel-brief">
+     <h3>${brand(30)}Meeting brief</h3>
+     <h4>Team plan review</h4>
+     <p class="reel-item">${badge('check-check','#298981')}<span>Keep it to one page.</span></p>
+     <p class="reel-item">${badge('circle-help','#4054ee')}<span class="reel-ink">Who owns each step?</span></p>
+    </article>
+   </div>`,
+  `<div class="phone-reel reel-talk">
+    <h3>Live transcript<span class="j-live-dot"></span></h3>
+    ${line(0,'I’ll update the plan.')}${line(1,reply)}
+   </div>`,
+  `<div class="phone-reel reel-assist">
+    <p class="reel-quote">${speaker(1)}<span>${reply}</span></p>
+    ${brand(112,'clare.png')}
+    <article class="reel-paper reel-advice">
+     <h3>${uiIcon('messages-square',19)}Follow-up question</h3>
+     <h4>When will you send it?</h4>
+    </article>
+   </div>`,
+  `<div class="phone-reel reel-notes">
+    <article class="reel-paper">
+     <h3>${uiIcon('notebook-pen',23)}Meeting notes</h3>
+     <p class="reel-item">${speaker(0)}<span>Update the plan</span></p>
+     <p class="reel-item">${speaker(1)}<span>Send it to the team</span></p>
+    </article>
+    ${brand(108,'notes.png')}
+   </div>`
+ ]
+}
 function phoneStory(chapter,cards,inputs){
+ const captions=[
+   [steps[0][1],'Keep notes, files and audio together.'],
+   [steps[1][1],'See what’s settled and what’s open.'],
+   [steps[2][1],'Live transcripts, speaker by speaker.'],
+   ['Get live advice.','Clare suggests what to ask next.'],
+   ['See who does what.','Get a to-do list for each person.']
+ ]
  const ids=['overview','brief','transcript','assist','notes']
  const links=chapters.map(([name,items])=>
    `<a href="#${ids[items[0]]}" aria-label="${name}">${name.split(' ')[0]}</a>`).join('')
@@ -2932,11 +3063,11 @@ function phoneStory(chapter,cards,inputs){
    <div class="phone-run" aria-hidden="true"></div>
    <nav class="phone-stages" aria-label="Meeting stages">${links}</nav>
    <canvas class="frequency" aria-hidden="true"></canvas>
-   <div class="phone-rail">${cards.map((card,i)=>`<section class="phone-step" id="${ids[i]}" aria-labelledby="moment-${i}">
+   <div class="phone-captions">${captions.map(([title,description],i)=>`
+     <div class="phone-copy"><h2 id="moment-${i}">${title}</h2><p id="detail-${i}">${description}</p></div>`).join('')}</div>
+   <div class="phone-rail">${cards.map((card,i)=>`<section class="phone-step" id="${ids[i]}" aria-labelledby="moment-${i}" aria-describedby="detail-${i}">
      <div class="phone-scene"><div class="j-tone" aria-hidden="true"></div>${card}</div>
-   </section>`).join('')}</div>
-   <div class="phone-captions">${steps.map(([name,title,copy],i)=>`
-     <div class="phone-copy"><h2 id="moment-${i}">${title}</h2><p>${copy}</p></div>`).join('')}</div>`
+   </section>`).join('')}</div>`
  $('.j-source',chapter).insertAdjacentHTML('beforeend',`<div class="phone-files">${inputs}</div>`)
  return chapter
 }
@@ -2963,7 +3094,7 @@ function phoneGather(root,files,gallery){
    [-91,-120,-9,.9],[76,-112,11,.89],[-225,25,25,.88],[225,-20,26,.86],
    [-218,-52,-12,.85,71],[210,56,-13,.82],[-85,110,12,.86],[89,118,-10,.84]
  ]
- let spread
+ let spread,reduced=motion.matches
  const jobs=[[0,370],[160,540],[320,700],[480,860],[670,1090],[1090,1510],[1510,1930],[1930,2350]]
  const mix=(a,b,t)=>a+(b-a)*t
  function ease(a,b,p){
@@ -2977,8 +3108,14 @@ function phoneGather(root,files,gallery){
    h=Math.max(1,innerHeight-bar)
    spread=w>h*1.25 ? landscape : portrait
    fit=spread===landscape ? Math.min(w/630,h/330,1.12) : Math.min(w/390,h/540,1.42)
-   travel=motion.matches?100:Math.round(Math.max(404,Math.min(h*.77,780))*1.08)
+   // Changing the motion preference shortens the lead-in. Keep landed cards in place.
+   const anchor=reduced!==motion.matches&&last>=.9 ? Math.min(bar,space.getBoundingClientRect().bottom) : null
+   reduced=motion.matches
+   travel=reduced?100:Math.round(Math.max(404,Math.min(h*.77,780))*1.08)
    space.style.height=size(travel)
+   if(anchor!==null)window.scrollBy({top:space.getBoundingClientRect().bottom-anchor,behavior:'instant'})
+   rail.style.setProperty('--caption-height',size($('.phone-captions',root).offsetHeight))
+   rail.style.setProperty('--slide-height',size(rail.offsetHeight))
    pin.style.setProperty('--sky-height',size(h))
    // Geometry is measured once per layout, before any scroll transforms.
    const base=root.getBoundingClientRect()
@@ -3097,7 +3234,12 @@ function phoneGather(root,files,gallery){
 }
 
 function initPhoneStory(){
- const root=$('#story'),stages=$$('.phone-stages a',root),tools=initCards(root)
+ const root=$('#story'),stages=$$('.phone-stages a',root)
+ bindMaterials(root)
+ const observer=new IntersectionObserver(entries=>{
+   for(const {target,intersectionRatio} of entries)target.classList.toggle('in-view',intersectionRatio>=.25)
+ },{threshold:.25})
+ $$('.phone-reel',root).forEach(reel=>observer.observe(reel))
  const files=$$('.j-token',root)
  const canvas=$('.frequency',root),sound=createStoryField(canvas)
  const captions=$$('.phone-copy',root)
@@ -3108,9 +3250,7 @@ function initPhoneStory(){
      else a.removeAttribute('aria-current')
    })
    captions.forEach((el,j)=>el.classList.toggle('current',i===j))
-   tools.activate(i)
  },value=>{pos=value;sound.draw(pos)})
- $('.phone-captions',root).after($('.phone-paging',root))
  stages.forEach((a,i)=>a.onclick=e=>{
    e.preventDefault()
    e.stopPropagation()
@@ -3122,11 +3262,6 @@ function initPhoneStory(){
  devices.append(rail)
  const products=phoneCarousel(devices,'Clare devices')
  const opening=phoneGather(root,files,gallery)
- $('.j-start',root).onclick=e=>{
-   tools.start()
-   gallery.go(2)
-   if(e.detail===0)$('#story .phone-rail').focus({preventScroll:true})
- }
  return {
    draw:opening.draw,
    layout(){
@@ -3135,7 +3270,7 @@ function initPhoneStory(){
      sound.resize(w,h,true,Math.min(w/390,h/125),true)
      sound.draw(pos)
    },
-   dispose(){gallery.dispose();opening.dispose();tools.dispose()}
+   dispose(){observer.disconnect();gallery.dispose();products.dispose();opening.dispose()}
  }
 }
 
