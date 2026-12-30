@@ -153,12 +153,16 @@ svg{display:block;width:100%;height:100%}
 .j-track,.j-track b{position:absolute;top:0;left:0;width:2px;border-radius:3px}
 .j-track{bottom:0;background:#e5e8ee}
 .j-track b{height:34px;width:4px;left:-1px;background:var(--accent)}
+/* Shared row heights keep both captions anchored when a translation wraps. */
 .j-text{
- position:absolute;left:971px;bottom:80px;width:345px;height:268px;overflow:hidden;
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);
- mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)
+ position:absolute;left:971px;bottom:80px;width:345px;height:268px;
+ display:grid;grid-template-rows:auto auto;align-content:end;padding-inline:24px
 }
-.j-description{position:absolute;bottom:0;left:24px;right:24px}
+.j-description{
+ display:grid;grid-area:1/1/3/2;grid-template-rows:subgrid;align-items:start;
+ min-width:0;visibility:hidden
+}
+.j-description.current{visibility:visible}
 .j-description h3{font-weight:500;letter-spacing:-1.2px;font-size:36px;line-height:1.12;text-wrap:balance}
 .j-description p{font-size:18px;line-height:1.48;color:#5c6472;margin-top:16px;text-wrap:pretty}
 .j-core,.j-sources{position:absolute;top:50%;left:50%;width:0;height:0;pointer-events:none}
@@ -222,7 +226,7 @@ svg{display:block;width:100%;height:100%}
 .compact .j-suffix{display:none}
 .j-sources{width:464px;height:536px;left:-232px;top:-268px;border-radius:30px}
 .j-token{top:50%;left:50%}
-.compact .j-description{top:0;bottom:auto}
+.compact .j-text{align-content:start}
 .j-destination{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 .j-action{display:flex;gap:14px;color:#696575;margin-left:auto}
 .j-views{display:flex;align-items:center;gap:20px;margin-bottom:12px;color:#606775;font-size:15px}
@@ -235,7 +239,7 @@ svg{display:block;width:100%;height:100%}
  -webkit-mask-image:var(--frame);mask-image:var(--frame)
 }
 .j-grid:not(.compact) .j-stack.framed{--frame:linear-gradient(90deg,transparent,#000 10%,#000 calc(100% - 72px),transparent calc(100% - 24px))}
-/* All three layers switch in the same style update, including interrupted transitions. */
+/* Only the foreground cards travel on this track. */
 .j-leaf{position:absolute;top:50%;left:50%;width:0;height:0;transform-origin:0 0}
 .j-slide{opacity:0;visibility:hidden;transform:translate3d(var(--dx),0,0)}
 .j-slide[data-slot=left]{--dx:calc(-1 * var(--stride));--tilt:-4deg}
@@ -740,17 +744,7 @@ html:not([lang=zh-CN]) #partners .mark-jd img{filter:grayscale(1) brightness(.78
  #meeting #live-suggestions [data-opt]{height:38px!important}
 }
 
-/* Luminx 同频 v2, original independent mark with an airy sound field. */
-#story .frequency{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#5278d8}
-.frequency-slide{position:absolute;inset:0}
-#story .frequency-lockup{position:absolute;width:min(19vw,35svh);left:81.5%;top:32%;transform:translate(-50%,calc(-50% + var(--shift)))}
-.frequency-mark{height:auto;opacity:.087;overflow:visible}
-.frequency-echo,.frequency-tail{position:absolute;height:auto;fill:none;stroke:currentColor;stroke-width:.65;opacity:.155;overflow:visible}
-.frequency-echo{left:81%;width:116%;top:3%;transform:rotate(var(--turn))}
-.frequency-tail{width:min(38vw,67svh);left:-7%;top:57%;transform:rotate(calc(191deg - var(--turn)));opacity:.105;stroke-width:.49}
-#story .compact-field .frequency-lockup{left:85%;top:max(4%,calc(50% - min(94.23vw,50svh,522px) - 7px));width:min(25vw,13svh);opacity:.85}
-.compact-field .frequency-tail{width:min(87vw,42svh);left:-44%;top:42%;opacity:.11}
-.compact-field .frequency-echo{opacity:.09}
+#story .frequency{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* Edge-to-edge sections share a seam. Keep the text measure independent. */
 #privacy{width:100%!important;padding:0!important;background:#f4f5f6}
@@ -2495,7 +2489,7 @@ function makeJourney(){
  const nav=chapters.map(([section,items],i)=>`<div class="j-group" data-chapter="${i}">
     <button class="j-group-title" type="button" data-chapter-start="${items[0]}"><span>${section.split(" ")[0]}</span><span class="j-suffix"> the meeting</span></button>
     <div class="j-items">${items.map(k=>`<button type="button" data-jump="${k}" aria-controls="moment-${k}">${steps[k][0]}</button>`).join('')}</div></div>`).join('')
- const copy=steps.map(([label,title,sub],i)=>`<div class="j-description j-slide" id="moment-${i}"><h3>${title}</h3><p>${sub}</p></div>`).join('')
+ const copy=steps.map(([label,title,sub],i)=>`<div class="j-description" id="moment-${i}"><h3>${title}</h3><p>${sub}</p></div>`).join('')
  const list=rows=>rows.map(([ico,name,color,detail])=>`<div class="j-row">${badge(ico,color)}<div><h4>${name}</h4><p>${detail}</p></div></div>`).join('')
  const noteItems=[
   ['check-check','Decisions','#298981','Keep the plan to one page. Add a name next to each action.'],
@@ -2557,24 +2551,9 @@ function makeJourney(){
     <div class="j-shell"><div class="j-tone" style="transform:translateX(-${i*73}px)"></div><div class="j-body">${card}</div></div>
     ${i===0?'<div class="j-sources">'+inputs+'</div>':''}
    </div>`).join('')
- // Reuse one set of vector paths. Each stage carries its own resting position.
- const fieldPoses=[[0,0],[-12,-6],[12,7],[-5,-3],[6,4]]
- const waves=fieldPoses.map(([y,turn])=>`<div class="frequency-slide j-slide" style="--shift:${y}px;--turn:${turn}deg">
-   <div class="frequency-lockup">
-    <svg class="frequency-mark" viewBox="0 0 102 82"><use href="#story-mark"/></svg>
-    <svg class="frequency-echo" viewBox="0 0 220 210"><use href="#story-rings"/></svg>
-   </div>
-   <svg class="frequency-tail" viewBox="0 0 220 210"><use href="#story-rings"/></svg>
-  </div>`).join('')
  chapter.innerHTML=`<div class="j-pin">
    <div class="j-paper"></div>
-   <div class="frequency" aria-hidden="true">
-    <svg style="position:absolute;width:0;height:0"><defs>
-     <g id="story-mark"><g transform="translate(51 41) scale(1 1)"><path id="Wave-0-0" fill="currentColor" d="M-33 -25C-23 -25 -37 -3 -47 -3C-57 -3 -43 -25 -33 -25Z"/><path id="Wave-0-1" fill="currentColor" d="M-7 -35C3 -35 -23 21 -33 21C-43 21 -17 -35 -7 -35Z"/><path id="Wave-0-2" fill="currentColor" d="M17 -40C27 -40 -7 40 -17 40C-27 40 7 -40 17 -40Z"/><path id="Wave-1-0" fill="currentColor" d="M47 3C57 3 43 25 33 25C23 25 37 3 47 3Z"/><path id="Wave-1-1" fill="currentColor" d="M33 -21C43 -21 17 35 7 35C-3 35 23 -21 33 -21Z"/></g></g>
-     <g id="story-rings"><ellipse cx="148.0" cy="90.0" rx="17.0" ry="110.0" transform="rotate(26.0 148.0 90.0)" /><ellipse cx="144.2" cy="88.5" rx="17.6" ry="106.4" transform="rotate(23.4 144.2 88.5)" /><ellipse cx="140.3" cy="87.1" rx="18.3" ry="102.7" transform="rotate(20.7 140.3 87.1)" /><ellipse cx="136.5" cy="85.6" rx="18.9" ry="99.1" transform="rotate(18.1 136.5 85.6)" /><ellipse cx="132.6" cy="84.1" rx="19.5" ry="95.5" transform="rotate(15.5 132.6 84.1)" /><ellipse cx="128.8" cy="82.6" rx="20.2" ry="91.8" transform="rotate(12.8 128.8 82.6)" /><ellipse cx="124.9" cy="81.2" rx="20.8" ry="88.2" transform="rotate(10.2 124.9 81.2)" /><ellipse cx="121.1" cy="79.7" rx="21.4" ry="84.6" transform="rotate(7.6 121.1 79.7)" /><ellipse cx="117.3" cy="78.2" rx="22.1" ry="80.9" transform="rotate(4.9 117.3 78.2)" /><ellipse cx="113.4" cy="76.7" rx="22.7" ry="77.3" transform="rotate(2.3 113.4 76.7)" /><ellipse cx="109.6" cy="75.3" rx="23.3" ry="73.7" transform="rotate(-0.3 109.6 75.3)" /><ellipse cx="105.7" cy="73.8" rx="23.9" ry="70.1" transform="rotate(-2.9 105.7 73.8)" /><ellipse cx="101.9" cy="72.3" rx="24.6" ry="66.4" transform="rotate(-5.6 101.9 72.3)" /><ellipse cx="98.1" cy="70.8" rx="25.2" ry="62.8" transform="rotate(-8.2 98.1 70.8)" /><ellipse cx="94.2" cy="69.4" rx="25.8" ry="59.2" transform="rotate(-10.8 94.2 69.4)" /><ellipse cx="90.4" cy="67.9" rx="26.5" ry="55.5" transform="rotate(-13.5 90.4 67.9)" /><ellipse cx="86.5" cy="66.4" rx="27.1" ry="51.9" transform="rotate(-16.1 86.5 66.4)" /><ellipse cx="82.7" cy="64.9" rx="27.7" ry="48.3" transform="rotate(-18.7 82.7 64.9)" /><ellipse cx="78.8" cy="63.5" rx="28.4" ry="44.6" transform="rotate(-21.4 78.8 63.5)" /><ellipse cx="75.0" cy="62.0" rx="29.0" ry="41.0" transform="rotate(-24.0 75.0 62.0)" /></g>
-    </defs></svg>
-    ${waves}
-   </div>
+   <canvas class="frequency" aria-hidden="true"></canvas>
    <div class="j-grid">
     ${journeyHeadline}
     <nav class="j-index" aria-label="Meeting stages"><span class="j-track"><b></b></span>${nav}</nav>
@@ -3116,13 +3095,185 @@ function initPhoneStory(){
  }
 }
 
+// Keep one continuous sound field behind the deck. The mark takes longer than the cards to settle.
+function createStoryField(canvas){
+ const ctx=canvas.getContext('2d')
+ const {sin,cos}=Math,TAU=Math.PI*2
+ const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>clamp(n)**2*(3-2*clamp(n))
+ const duration=1360
+ let w,h,fit,portrait,logoX,logoY,logoWidth,stride,thread,ink
+ let clock=0,elapsed=duration,from=0,target=0,started=false
+ let visible=false,revealed=false,disposed=false,frame=0,previous=0
+ // Original five paths of the same frequency mark, in their drawing order from left to right.
+ const mark=[
+  [-40,-14,'M-33 -25C-23 -25 -37 -3 -47 -3C-57 -3 -43 -25 -33 -25Z'],
+  [-20,-7,'M-7 -35C3 -35 -23 21 -33 21C-43 21 -17 -35 -7 -35Z'],
+  [0,0,'M17 -40C27 -40 -7 40 -17 40C-27 40 7 -40 17 -40Z'],
+  [20,7,'M33 -21C43 -21 17 35 7 35C-3 35 23 -21 33 -21Z'],
+  [40,14,'M47 3C57 3 43 25 33 25C23 25 37 3 47 3Z']
+ ].map(([x,y,d])=>[x,y,new Path2D(d)])
+ function lineField(time,page,impulse){
+  // One continuous sheet of strands. Wave phase advances even between the discrete cues.
+  const phase=TAU*(.6*page+.2*time)
+  const steps=Math.ceil(w/6),lines=36
+  const twist=TAU*time/5
+  const freq=portrait?.92:1.65
+  ctx.save()
+  ctx.lineWidth=portrait?.88:Math.max(.84,Math.min(1.4,w/1380))
+  ctx.strokeStyle=thread
+  const points=[]
+  for(let n=-1;n<=steps+1;n++){
+    const x=n/steps
+    const a=TAU*x*freq+phase
+    const base=portrait?.49-.16*smooth(x):.805-.492*smooth((x-.075)/.83)
+    const scale=portrait?.48:1-.27*smooth((x-.59)/.19)
+    const amp=scale*(.122+.042*sin(a+twist)+.055*impulse)
+    const center=base+scale*(.069*sin(a)+.044*cos(a*2-twist))
+    points.push([x*w,h*center,h*amp,h*scale*.095,a])
+  }
+  for(let j=0;j<lines;j++){
+   const u=j/(lines-1),v=u*2-1
+   ctx.globalAlpha=(.31+.14*Math.abs(v))*(1+.18*impulse)
+   ctx.beginPath()
+   for(const [x,y,amp,b,a] of points){
+    const d=amp*sin(a+1.18*v)+b*v*cos(a*2+twist+v*.63)
+    ctx.lineTo(x,y+d)
+   }
+   ctx.stroke()
+  }
+  ctx.restore()
+ }
+ function symbol(x,y,time,impulse,alpha){
+  if(alpha<.001||x-logoWidth*.6>w)return
+  ctx.save()
+  ctx.translate(x,y)
+  const scale=logoWidth/102
+  ctx.scale(scale,scale)
+  // Let the contours dissipate into the mark, without adding a backing plate.
+  ctx.globalCompositeOperation='destination-out'
+  const clear=ctx.createRadialGradient(0,0,26,0,0,79)
+  clear.addColorStop(0,'#000');clear.addColorStop(.46,'#000e');clear.addColorStop(1,'#0000')
+  ctx.fillStyle=clear;ctx.globalAlpha=alpha;ctx.fillRect(-80,-80,160,160)
+  ctx.globalCompositeOperation='source-over'
+  ctx.globalAlpha=alpha*(.49+impulse*.12)
+  ctx.fillStyle=ink
+  mark.forEach(([cx,cy,path],i)=>{
+    const a=TAU*time*2+i*1.17
+    const pulse=sin(a)*.087+sin(a*.5)*.073+impulse*.17*cos(a)
+    const shift=(3.1+3*impulse)*sin(a*.5+i*.46)
+    ctx.save()
+    ctx.translate(cx-shift*.4,cy+shift)
+    ctx.transform(1,0,-.42*pulse,1+pulse,0,0)
+    ctx.translate(-cx,-cy)
+    ctx.fill(path)
+    ctx.restore()
+  })
+  ctx.restore()
+ }
+ function soften(x,y,rx,ry){
+  ctx.save()
+  ctx.translate(x,y);ctx.scale(rx,ry)
+  const mask=ctx.createRadialGradient(0,0,.57,0,0,1)
+  mask.addColorStop(0,'#000');mask.addColorStop(1,'#0000')
+  ctx.globalCompositeOperation='destination-out'
+  ctx.fillStyle=mask;ctx.fillRect(-1,-1,2,2)
+  ctx.restore()
+ }
+ const position=()=>from+(target-from)*smooth(elapsed/duration)
+ function renderField(){
+  const time=clock/3200,page=position(),base=Math.floor(page)
+  const impulse=sin(Math.PI*(page-base))
+  ctx.clearRect(0,0,w,h)
+  lineField(time,page,impulse)
+  if(!portrait){
+   soften(w/2-485*fit,h/2-86*fit,275*fit,333*fit)
+   soften(w/2+458*fit,h/2+184*fit,294*fit,185*fit)
+  }
+  for(let i=base;i<=base+1;i++){
+   const d=i-page
+   const y=logoY+logoWidth*(.043*sin(time*TAU)+.048*sin(page*TAU/5))
+   symbol(logoX+stride*d,y,time,impulse,1-smooth((Math.abs(d)-.42)/.56))
+  }
+ }
+ function stop(){cancelAnimationFrame(frame);frame=0;previous=0}
+ function run(now){
+  frame=0
+  const delta=previous?Math.max(0,Math.min(80,now-previous)):0
+  previous=now
+  clock=(clock+delta)%16000
+  elapsed=Math.min(duration,elapsed+delta)
+  renderField()
+  frame=requestAnimationFrame(run)
+ }
+ function refresh(){
+  if(!started||!w||!h||!revealed||!visible||document.hidden||disposed){stop();return}
+  if(motion.matches){
+   stop();elapsed=duration;clock=0;renderField()
+  }else if(!frame)frame=requestAnimationFrame(run)
+ }
+ function resize(width,height,compact,scale,pitch){
+  w=width;h=Math.max(height,1);portrait=compact;fit=scale
+  const ratio=Math.min(devicePixelRatio||1,2,Math.sqrt(3200000/(w*h)))
+  const cw=Math.round(w*ratio),ch=Math.round(h*ratio)
+  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
+  ctx.setTransform(cw/w,0,0,ch/h,0,0)
+  const margin=(w-334*fit)/2
+  if(portrait&&margin<w*.16){
+   // On a narrow deck the only unoccupied strip is above the tabs.
+   const top=h/2-333.5*fit
+   logoX=w*.83;logoY=top/2;logoWidth=Math.min(w*.21,top*.82)
+   stride=w*.34
+  }else{
+   logoWidth=portrait?Math.min(margin*.72,h*.14):Math.min(w*.19,h*.35)
+   logoX=portrait?w-margin/2:w*.815
+   logoY=portrait?h*.33:Math.min(h*.32,h/2-126*fit)
+   stride=portrait?w*.29:Math.max(pitch,w*.32)
+  }
+   thread=ctx.createLinearGradient(0,0,w,0)
+  for(const [x,color] of [[0,'#6d8fec'],[.28,'#8496f7'],[.54,'#a195ec'],[.8,'#7d9afa'],[1,'#6784e6']])thread.addColorStop(x,color)
+  ink=ctx.createLinearGradient(-52,-22,52,28)
+  ink.addColorStop(0,'#7ea4fa');ink.addColorStop(1,'#9386f2')
+  refresh()
+ }
+ function select(index,direction){
+  if(!started||!visible||motion.matches||document.hidden){
+   from=target=index;elapsed=duration
+  }else{
+   // Resume from the current pose on a fast reversal or multi-step jump.
+   from=position()
+   target=direction>0?Math.floor(from+.12)+1:Math.ceil(from-.12)-1
+   elapsed=0
+  }
+  started=true
+  refresh()
+ }
+ const observer=new IntersectionObserver(entries=>{
+  // A deep link can cross both visibility boundaries in one callback.
+  visible=entries[entries.length-1].isIntersecting
+  if(!visible)elapsed=duration
+  refresh()
+ })
+ observer.observe(canvas)
+ document.addEventListener('visibilitychange',refresh)
+ function reveal(shown){
+  if(shown===revealed)return
+  revealed=shown
+  if(!shown)elapsed=duration
+  refresh()
+ }
+ return {resize,select,reveal,dispose(){
+  disposed=true;stop();observer.disconnect()
+  document.removeEventListener('visibilitychange',refresh)
+ }}
+}
+
 function initJourney(){
  if(mobile)return initPhoneStory()
  const root=$('#story'), pin=$('.j-pin'),grid=$('.j-grid')
  const paper=$('.j-paper'),field=$('.frequency'),index=$('.j-index'),mark=$('.j-track b')
  const slogan=$('.j-slogan'),shell=$('.j-shell'),deck=$('.j-stack')
  const tokens=$$('.j-token'), leaves=$$('.j-leaf'),descriptions=$$('.j-description')
- const waves=$$('.frequency-slide',field)
+ const sound=createStoryField(field)
  const stride=498
  const groups=$$('.j-group'),jumps=$$('[data-jump]')
  const heading=$('.j-source'),intro=$('.j-text')
@@ -3140,16 +3291,13 @@ function initJourney(){
   pin.style.top=size(bar)
   baseY=h
   small=w<830&&h>w*.85
-  field.classList.toggle('compact-field',small)
   grid.classList.toggle('compact',small)
   fit=small?Math.min(w/390,h/735,1.42):Math.min(w/1370,h/675,1.23)
   grid.style.setProperty('--fit',fit)
-  // The copy shares the grid scale, while the sound field spans the unscaled viewport.
   const cardScale=small?.72:1
   grid.style.setProperty('--card-scale',cardScale)
   grid.style.setProperty('--stride',size(stride))
-  intro.style.setProperty('--stride',size(stride*cardScale))
-  field.style.setProperty('--stride',size(stride*cardScale*fit))
+  sound.resize(w,h,small,fit,stride*cardScale*fit)
   step=Math.max(404,Math.min(h*.77,780))
   if(motion.matches)step=Math.max(330,step*.76)
   pin.style.height=size(h)
@@ -3173,7 +3321,7 @@ function initJourney(){
   const wash=tween(.62,.93,p)
   sources.style.setProperty('--wash',wash)
   deck.classList.toggle('framed',p>=.94)
-  paint(intro,entry,translate(0,(1-entry)*23))
+  intro.style.opacity=entry>.5?'1':'0'
   const vertical=tween(.04,.79,p),arc=Math.sin(Math.PI*vertical)
   tokens.forEach((el,i)=>{
    const [x,y]=(small?narrow:spread)[i],[tx,ty]=stacked[i],file=i>=4
@@ -3228,16 +3376,15 @@ function initJourney(){
  function selectCard(k){
   tools.activate(k)
   const before=last
+  sound.select(k,k-before)
   last=k
   leaves.forEach((card,i)=>{
    const live=i===k
    // The next card enters from the right. The previous card returns from the left.
    const slot=live?'here':i<k?'left':'right'
    const moving=before>=0&&(i===before||live)
-   for(const layer of [card,descriptions[i],waves[i]]){
-    layer.classList.toggle('travelling',moving)
-    layer.dataset.slot=slot
-   }
+   card.classList.toggle('travelling',moving)
+   card.dataset.slot=slot
    card.inert=!live
    if(live)jumps[i].setAttribute('aria-current','step')
    else jumps[i].removeAttribute('aria-current')
@@ -3256,6 +3403,7 @@ function initJourney(){
   if(last>=0&&Math.abs(p-(last+1))<.55)k=last
   if(p<=1.08||!arrived)gather(Math.min(1.08,p),tween(.71,1,p))
   arrived=p>1.08
+  sound.reveal(p>.36)
   if(k!==last)selectCard(k)
   mark.style.transform=translate(0,marks[k])
   updateLoading(p,k)
@@ -3273,7 +3421,7 @@ function initJourney(){
   go(2)
   if(e.detail===0)$('.j-leaf[data-slot=here] .j-stop').focus({preventScroll:true})
  })
- return {layout,draw,dispose:tools.dispose}
+ return {layout,draw,dispose(){clearTimeout(timer);sound.dispose();tools.dispose()}}
 }
 
 function strip(pieces){
