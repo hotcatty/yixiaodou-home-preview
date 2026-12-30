@@ -188,7 +188,6 @@ svg{display:block;width:100%;height:100%}
 .j-sheets::after{transform:rotate(5deg);opacity:.72}
 .j-brief .j-glass{background:#fff}
 .j-start,.j-save{font-size:16px;display:flex;align-items:center;gap:8px;justify-content:center}
-.j-start{background:var(--primary);color:white;height:44px;margin-top:18px;border-radius:10px;font-weight:500}
 .j-live-dot{width:9px;height:9px;background:#e65954;border-radius:50%;margin-left:auto;box-shadow:0 0 0 5px #fce9eb}
 .j-speaker{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:500}
 .j-speaker time{font-size:13px;color:#75727f;font-variant-numeric:tabular-nums;font-weight:400}
@@ -264,8 +263,6 @@ svg{display:block;width:100%;height:100%}
 .j-row p,.j-tip p,.j-speech p{font-size:15.5px;color:var(--body);line-height:1.34;margin-top:4px;text-wrap:pretty}
 
 
-.j-start{pointer-events:auto;width:100%;margin-top:6px}
-.j-start:hover{background:#34383f}
 .j-transcript .j-glass{margin-bottom:80px;padding:24px}
 .j-feed{margin-top:18px}
 .j-speech{display:flex;gap:12px;padding:14px 0}
@@ -331,7 +328,47 @@ html:has(.device-detail[open]){overflow:hidden}
 .j-brief .brief-section{gap:10px}
 .j-brief h4{font-size:16px;line-height:22px;font-weight:500}
 .j-brief p{font-size:15.5px;line-height:1.4;color:var(--body);text-wrap:pretty}
-.j-brief .j-start{margin-top:23px}
+/* Front-Mac home: desktop-home, home-glass and home-surface. Keep longer translations clear of the grilles. */
+.j-brief .j-start{
+ --a-hole:color-mix(in srgb,currentColor 42%,transparent);
+ --glint:linear-gradient(161deg,#ffffffcb -3%,transparent 42%,#ffffff24 74%,#ffffffa8);
+ --tint:linear-gradient(#ffffff67,#ffffff12 42%,#ffffff38 84%,#ffffff02);
+ --edge:0 0 0 .5px #19191d2b,inset 0 1.5px 1.5px #fff,inset 0 -1px 1px #fffffff0,inset 0 -4px 5px #44332f15;
+ --shade:#231e1a21;
+ position:relative;pointer-events:auto;width:max-content;min-width:188px;height:41px;margin:23px auto 0;
+ padding:0 50px 0 47px;gap:7px;white-space:nowrap;font-weight:600;line-height:22px;
+ color:var(--ink);border-radius:999px;background:var(--glint),var(--tint);
+ box-shadow:var(--edge),0 5px 12px -4px var(--shade);
+ -webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%);
+ transition:background-color .16s,box-shadow .16s,transform .16s
+}
+.j-start .ui-icon svg{stroke-width:1.5}
+.j-start .a-grille{position:absolute;left:15px;display:flex;align-items:center;pointer-events:none}
+.j-start .a-grille:last-child{left:auto;right:15px;transform:scaleX(-1)}
+.j-start .a-grille i{display:block;width:4px;background:radial-gradient(circle,var(--a-hole) 1px,transparent 1.3px) center top / 4px 4px}
+@media(prefers-reduced-transparency:reduce){
+ .j-brief .j-start{background:white;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media(hover:hover){
+ .j-brief .j-start:hover{background-color:rgb(0 0 0 / 7%)}
+}
+.j-brief .j-start:active{background-color:rgb(0 0 0 / 13%);box-shadow:var(--edge),0 1px 4px var(--shade)}
+@media(prefers-reduced-motion:no-preference){
+ .j-start:active{transform:translateY(1px) scale(.985)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .j-start:hover .a-grille i{animation:j-grille-ripple 310ms var(--delay) ease-in-out}
+}
+@keyframes j-grille-ripple{
+ 0%,100%{transform:translateY(0)}
+ 42%{transform:translateY(-3px);background-image:radial-gradient(circle,currentColor 1px,transparent 1.3px)}
+ 72%{transform:translateY(1px)}
+}
+@media(max-width:360px){
+ .phone-scene .j-start{font-size:14px;gap:6px;padding-inline:41px 44px}
+ .phone-scene .j-start .a-grille:first-child{left:10px}
+ .phone-scene .j-start .a-grille:last-child{right:10px}
+}
 .j-recorder{padding-inline:10px;gap:8px}
 .j-timer{min-width:46px;text-align:center}
 .j-audio,.j-stop{width:38px!important;height:38px;border-radius:50%}
@@ -2469,6 +2506,7 @@ function makeJourney(){
   <div class="j-speech-body"><div class="j-speaker">Speaker ${i%2+1}<time>${time}</time></div>
   <p>${line}</p></div></div>`).join('')
  const firstGroup=content.slice(0,4).map(([name,icon,col],i)=>`<button type="button" class="j-insight" data-insight="${i}" aria-pressed="false" style="--hue:${col}">${uiIcon(icon,18)}${name}</button>`).join('')
+ const grille='<span class="a-grille" aria-hidden="true">'+[2,4,5,6,5,3].map((n,i)=>`<i style="height:${4*n}px;--delay:${(5-i)*28}ms"></i>`).join('')+'</span>'
  const recorder=time=>`<div class="j-recorder"><button type="button" class="j-audio" aria-label="Mute microphone">${uiIcon('mic',19)}</button><span class="j-timer">${time}</span>${wave(0,33)}<button type="button" class="j-stop" aria-label="Pause recording">${uiIcon('pause',18)}</button></div>`
 
  const cards=[
@@ -2481,7 +2519,7 @@ function makeJourney(){
       <section class="brief-section"><h4>What to expect</h4><p>The team liked the one-page format. The draft lists the steps but leaves out the owners, so expect questions about who does what.</p></section>
       <section class="brief-section"><h4>Meeting objective</h4><p>Agree on an owner for each step. Before you wrap up, confirm who will update the plan and who will share it with the team.</p></section>
      </div>
-     <button type="button" class="j-start">${uiIcon('mic',19)}Start recording</button>
+     <button type="button" class="j-start">${grille}${uiIcon('mic',20)}Start recording${grille}</button>
     </article></div>
    </div>`,
 
@@ -2515,7 +2553,7 @@ function makeJourney(){
    </div>`
  ]
  if(mobile)return phoneStory(chapter,cards,inputs)
- const deck=cards.map((card,i)=>`<div class="j-leaf j-slide" data-slot="${i?'left':'here'}" role="group" aria-label="${steps[i][0]}" ${i?'inert':''}>
+ const deck=cards.map((card,i)=>`<div class="j-leaf j-slide" data-slot="${i?'right':'here'}" role="group" aria-label="${steps[i][0]}" ${i?'inert':''}>
     <div class="j-shell"><div class="j-tone" style="transform:translateX(-${i*73}px)"></div><div class="j-body">${card}</div></div>
     ${i===0?'<div class="j-sources">'+inputs+'</div>':''}
    </div>`).join('')
@@ -3193,8 +3231,8 @@ function initJourney(){
   last=k
   leaves.forEach((card,i)=>{
    const live=i===k
-   // Advance from the left and reverse naturally when revisiting a previous step.
-   const slot=live?'here':i<k?'right':'left'
+   // The next card enters from the right. The previous card returns from the left.
+   const slot=live?'here':i<k?'left':'right'
    const moving=before>=0&&(i===before||live)
    for(const layer of [card,descriptions[i],waves[i]]){
     layer.classList.toggle('travelling',moving)
