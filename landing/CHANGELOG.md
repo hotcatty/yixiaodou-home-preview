@@ -1,5 +1,14 @@
 # 官网落地页更新日志
 
+## 2026-12-30 · 同频背景预览修订
+
+仓库 `hotcatty/yixiaodou-home-preview`，远端分支 `main`（`refs/heads/main`）。本版包含 [d86fb69 的五站同频动效](https://github.com/hotcatty/yixiaodou-home-preview/commit/d86fb6971c01f662465ae78a9f65a2f88e347a72) 及本条日志同一提交中的手机加载修复。交互、接入方法和验证范围见下方完整记录。
+
+- 从会议阶段锚点打开手机预览，慢加载时已开始的切换会被页面加载完成回调重置。现在优先保留用户的滑动、翻页和键盘选择，后续主动更改锚点仍可跳转。
+- 入口为 [landing/index.html](./index.html) 的 `phoneCarousel` 和 `phoneGather.alignSlide`。轮播提供只读 `interacted` 状态，仅阻止迟到的 `load` 对齐。无新增外部接口和跨端依赖。
+- 在 Chrome 和 WebKit 中延迟录音机图片加载，在第一张切第二张的过程中放行。已验证最后停在第二张。实机网络与触屏手感待验证。
+- 只回退修复时，撤销本条日志对应的提交。若需回到同频背景接入之前，再回退 `d86fb69`，按下方流程重新发布预览。
+
 ## 2026-12-30 · 会议场景同频背景
 
 - 交付目标为 GitHub Pages 预览。仓库 `hotcatty/yixiaodou-home-preview`，远端分支 `main`（`refs/heads/main`），本版对应本条日志和页面共同所在的提交。上一版为 [de35fda](https://github.com/hotcatty/yixiaodou-home-preview/commit/de35fda363e4fcf14fdfa600795519bcbabdfd08)。

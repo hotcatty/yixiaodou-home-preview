@@ -2791,6 +2791,7 @@ function phoneCarousel(root,label,onChange,onProgress){
    onChange?.(i)
  }
  // Native drag and snap report actual distance. Only button turns use the clock.
+ let interacted=false
  function readPosition(){
    const x=rail.scrollLeft
    let i=0
@@ -2808,12 +2809,14 @@ function phoneCarousel(root,label,onChange,onProgress){
    if(done)rail.classList.remove('turning')
  })
  function stopTurn(){
+   interacted=true
    if(!turns?.running)return
    turns.sync(readPosition())
    rail.classList.remove('turning')
  }
  function go(i,immediate=false){
    if(i<0||i>last)return
+   if(!immediate)interacted=true
    if(!turns){
      rail.scrollTo({left:points[i],behavior:immediate||motion.matches?'instant':'smooth'})
      if(immediate||motion.matches)select(i)
@@ -2913,7 +2916,7 @@ function phoneCarousel(root,label,onChange,onProgress){
    if(i>=0&&i!==current)go(i)
  },true)
  layout()
- return {go,layout,dispose(){turns?.cancel()}}
+ return {go,layout,get interacted(){return interacted},dispose(){turns?.cancel()}}
 }
 
 function phoneStory(chapter,cards,inputs){
@@ -3073,11 +3076,12 @@ function phoneGather(root,files,gallery){
    })
  }
  // Fragment navigation can stop inside the opening when the rail is translated.
- function alignSlide(){
+ function alignSlide(event){
    const i=[...rail.children].findIndex(slide=>location.hash==='#'+slide.id)
    if(i<0)return
    requestAnimationFrame(()=>{
-     if(!root.isConnected)return
+     // A late image load must not undo a swipe or a turn already in progress.
+     if(!root.isConnected||event.type==='load'&&gallery.interacted)return
      window.scrollBy({top:root.getBoundingClientRect().top-bar+travel,behavior:'instant'})
      draw()
      gallery.go(i,true)
