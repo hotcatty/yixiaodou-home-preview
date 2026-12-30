@@ -3100,9 +3100,8 @@ function createStoryField(canvas){
  const ctx=canvas.getContext('2d')
  const {sin,cos}=Math,TAU=Math.PI*2
  const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>clamp(n)**2*(3-2*clamp(n))
- const duration=1360
- let w,h,fit,portrait,logoX,logoY,logoWidth,stride,thread,ink
- let clock=0,elapsed=duration,from=0,target=0,started=false
+ let w,h,fit,portrait,thread,ink
+ let clock=0,page=0,lead=0,target=0,started=false
  let visible=false,revealed=false,disposed=false,frame=0,previous=0
  // Original five paths of the same frequency mark, in their drawing order from left to right.
  const mark=[
@@ -3141,10 +3140,15 @@ function createStoryField(canvas){
    }
    ctx.stroke()
   }
+  // Limit opacity at crossings as well as along individual strands.
+  ctx.globalCompositeOperation='destination-in'
+  ctx.globalAlpha=.28
+  ctx.fillStyle='#000'
+  ctx.fillRect(0,0,w,h)
   ctx.restore()
  }
- function symbol(x,y,time,impulse,alpha){
-  if(alpha<.001||x-logoWidth*.6>w)return
+ function symbol(x,y,time,impulse,logoWidth){
+  if(logoWidth<=0)return
   ctx.save()
   ctx.translate(x,y)
   const scale=logoWidth/102
@@ -3153,16 +3157,16 @@ function createStoryField(canvas){
   ctx.globalCompositeOperation='destination-out'
   const clear=ctx.createRadialGradient(0,0,26,0,0,79)
   clear.addColorStop(0,'#000');clear.addColorStop(.46,'#000e');clear.addColorStop(1,'#0000')
-  ctx.fillStyle=clear;ctx.globalAlpha=alpha;ctx.fillRect(-80,-80,160,160)
+  ctx.fillStyle=clear;ctx.fillRect(-80,-80,160,160)
   ctx.globalCompositeOperation='source-over'
-  ctx.globalAlpha=alpha*(.49+impulse*.12)
+  ctx.globalAlpha=.15+impulse*.022
   ctx.fillStyle=ink
   mark.forEach(([cx,cy,path],i)=>{
     const a=TAU*time*2+i*1.17
     const pulse=sin(a)*.087+sin(a*.5)*.073+impulse*.17*cos(a)
     const shift=(3.1+3*impulse)*sin(a*.5+i*.46)
     ctx.save()
-    ctx.translate(cx-shift*.4,cy+shift)
+    ctx.translate(cx,cy+shift)
     ctx.transform(1,0,-.42*pulse,1+pulse,0,0)
     ctx.translate(-cx,-cy)
     ctx.fill(path)
@@ -3179,21 +3183,28 @@ function createStoryField(canvas){
   ctx.fillStyle=mask;ctx.fillRect(-1,-1,2,2)
   ctx.restore()
  }
- const position=()=>from+(target-from)*smooth(elapsed/duration)
+ function drawMark(time,page,impulse){
+  // A single mark travels between both margins, clearing the top of the card.
+  const t=clamp(page/4)
+  const x=w*(.835-.67*t+.044*sin(TAU*t))
+  const gap=h/2-(portrait?333.5:268)*fit
+  const width=Math.min(w*.19,h*.35)
+  const lift=portrait?1:smooth(1-Math.abs(2*t-1))
+  const size=portrait?Math.min(width,gap*.86):width*(1-.37*lift)
+  const side=Math.min(h*.32,h/2-126*fit)
+  const crest=portrait?gap/2:Math.max(.49*size,Math.min(side,gap*.78))
+  const y=side+(crest-side)*lift
+  symbol(x,y+size*.026*sin(time*TAU),time,impulse,size)
+ }
  function renderField(){
-  const time=clock/3200,page=position(),base=Math.floor(page)
-  const impulse=sin(Math.PI*(page-base))
+  const time=clock/3200,impulse=Math.abs(sin(Math.PI*page))
   ctx.clearRect(0,0,w,h)
   lineField(time,page,impulse)
   if(!portrait){
    soften(w/2-485*fit,h/2-86*fit,275*fit,333*fit)
    soften(w/2+458*fit,h/2+184*fit,294*fit,185*fit)
   }
-  for(let i=base;i<=base+1;i++){
-   const d=i-page
-   const y=logoY+logoWidth*(.043*sin(time*TAU)+.048*sin(page*TAU/5))
-   symbol(logoX+stride*d,y,time,impulse,1-smooth((Math.abs(d)-.42)/.56))
-  }
+  drawMark(time,page,impulse)
  }
  function stop(){cancelAnimationFrame(frame);frame=0;previous=0}
  function run(now){
@@ -3201,56 +3212,42 @@ function createStoryField(canvas){
   const delta=previous?Math.max(0,Math.min(80,now-previous)):0
   previous=now
   clock=(clock+delta)%16000
-  elapsed=Math.min(duration,elapsed+delta)
+  // Follow fractional scroll, including changes within a card and reversals.
+  const followRate=1-Math.exp(-delta/175)
+  lead+=(target-lead)*followRate
+  page+=(lead-page)*followRate
+  if(Math.abs(target-page)+Math.abs(target-lead)<.0005)page=lead=target
   renderField()
   frame=requestAnimationFrame(run)
  }
  function refresh(){
   if(!started||!w||!h||!revealed||!visible||document.hidden||disposed){stop();return}
   if(motion.matches){
-   stop();elapsed=duration;clock=0;renderField()
+   stop();page=lead=target;clock=0;renderField()
   }else if(!frame)frame=requestAnimationFrame(run)
  }
- function resize(width,height,compact,scale,pitch){
+ function resize(width,height,compact,scale){
   w=width;h=Math.max(height,1);portrait=compact;fit=scale
   const ratio=Math.min(devicePixelRatio||1,2,Math.sqrt(3200000/(w*h)))
   const cw=Math.round(w*ratio),ch=Math.round(h*ratio)
   if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
   ctx.setTransform(cw/w,0,0,ch/h,0,0)
-  const margin=(w-334*fit)/2
-  if(portrait&&margin<w*.16){
-   // On a narrow deck the only unoccupied strip is above the tabs.
-   const top=h/2-333.5*fit
-   logoX=w*.83;logoY=top/2;logoWidth=Math.min(w*.21,top*.82)
-   stride=w*.34
-  }else{
-   logoWidth=portrait?Math.min(margin*.72,h*.14):Math.min(w*.19,h*.35)
-   logoX=portrait?w-margin/2:w*.815
-   logoY=portrait?h*.33:Math.min(h*.32,h/2-126*fit)
-   stride=portrait?w*.29:Math.max(pitch,w*.32)
-  }
-   thread=ctx.createLinearGradient(0,0,w,0)
+  thread=ctx.createLinearGradient(0,0,w,0)
   for(const [x,color] of [[0,'#6d8fec'],[.28,'#8496f7'],[.54,'#a195ec'],[.8,'#7d9afa'],[1,'#6784e6']])thread.addColorStop(x,color)
   ink=ctx.createLinearGradient(-52,-22,52,28)
   ink.addColorStop(0,'#7ea4fa');ink.addColorStop(1,'#9386f2')
   refresh()
  }
- function select(index,direction){
-  if(!started||!visible||motion.matches||document.hidden){
-   from=target=index;elapsed=duration
-  }else{
-   // Resume from the current pose on a fast reversal or multi-step jump.
-   from=position()
-   target=direction>0?Math.floor(from+.12)+1:Math.ceil(from-.12)-1
-   elapsed=0
-  }
+ function follow(value){
+  target=value
+  if(!started||!visible||!revealed||motion.matches||document.hidden)page=lead=target
   started=true
   refresh()
  }
  const observer=new IntersectionObserver(entries=>{
   // A deep link can cross both visibility boundaries in one callback.
   visible=entries[entries.length-1].isIntersecting
-  if(!visible)elapsed=duration
+  if(!visible)page=lead=target
   refresh()
  })
  observer.observe(canvas)
@@ -3258,10 +3255,10 @@ function createStoryField(canvas){
  function reveal(shown){
   if(shown===revealed)return
   revealed=shown
-  if(!shown)elapsed=duration
+  if(!shown)page=lead=target
   refresh()
  }
- return {resize,select,reveal,dispose(){
+ return {resize,follow,reveal,dispose(){
   disposed=true;stop();observer.disconnect()
   document.removeEventListener('visibilitychange',refresh)
  }}
@@ -3297,7 +3294,7 @@ function initJourney(){
   const cardScale=small?.72:1
   grid.style.setProperty('--card-scale',cardScale)
   grid.style.setProperty('--stride',size(stride))
-  sound.resize(w,h,small,fit,stride*cardScale*fit)
+  sound.resize(w,h,small,fit)
   step=Math.max(404,Math.min(h*.77,780))
   if(motion.matches)step=Math.max(330,step*.76)
   pin.style.height=size(h)
@@ -3376,7 +3373,6 @@ function initJourney(){
  function selectCard(k){
   tools.activate(k)
   const before=last
-  sound.select(k,k-before)
   last=k
   leaves.forEach((card,i)=>{
    const live=i===k
@@ -3403,6 +3399,7 @@ function initJourney(){
   if(last>=0&&Math.abs(p-(last+1))<.55)k=last
   if(p<=1.08||!arrived)gather(Math.min(1.08,p),tween(.71,1,p))
   arrived=p>1.08
+  sound.follow(motion.matches?k:Math.max(0,Math.min(4,p-1.07)))
   sound.reveal(p>.36)
   if(k!==last)selectCard(k)
   mark.style.transform=translate(0,marks[k])
